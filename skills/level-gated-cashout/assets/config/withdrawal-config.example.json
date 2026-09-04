@@ -1,0 +1,17 @@
+{
+  "configId": "default",
+  "firstTargetLevel": 12,
+  "reductions": [
+    {
+      "id": "lower-1",
+      "triggerLevel": 3,
+      "targetLevel": 8
+    },
+    {
+      "id": "lower-2",
+      "triggerLevel": 4,
+      "targetLevel": 6
+    }
+  ],
+  "repeatInterval": 10
+}

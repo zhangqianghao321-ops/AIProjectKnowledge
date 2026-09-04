@@ -1,0 +1,6 @@
+interface:
+  display_name: "关卡资格型提现"
+  short_description: "按关卡资格、现金余额与 Native 交易回执接入提现闭环"
+  default_prompt: "使用 $level-gated-cashout 按关卡资格型提现模式接入当前项目。"
+policy:
+  allow_implicit_invocation: false
