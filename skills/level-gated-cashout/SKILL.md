@@ -7,38 +7,21 @@ description: Implement or audit the reusable level-gated cashout mode for Unity 
 
 Use this skill only when the user explicitly provides this path or invokes `$level-gated-cashout`. It is intentionally stored in `AIProjectKnowledge`, not installed globally.
 
-## Required Reading
+## Reading And Task Scope
 
-1. Read the target project's `AGENTS.md` or `CLAUDE.md` and preserve its project-specific facts.
-2. Read [`../../modules/level-gated-cashout.md`](../../modules/level-gated-cashout.md) completely. It is the canonical business truth source.
-3. Read [`../../modules/level-progression.md`](../../modules/level-progression.md) completely to obtain the canonical main-level/sub-level contract consumed by CashOut.
-4. For Unity implementation, read [`../../recipes/monetization/integrate-level-gated-cashout.md`](../../recipes/monetization/integrate-level-gated-cashout.md) completely.
-5. Read [`references/source-evidence.md`](references/source-evidence.md) only when tracing why a rule exists or comparing against MarbleSortBalls.
-6. Read [`references/fallback-ui-assets.md`](references/fallback-ui-assets.md) when no final Lanhu design is available or when mapping temporary assets.
-7. Read [`references/acceptance-checklist.md`](references/acceptance-checklist.md) before verification and delivery.
+Follow [execution rules](../../shared/workflow.md) for authorization, partial blockers, and verification scope. Read the target project's AGENTS/CLAUDE and applicable profile once.
 
-Do not treat this Skill as permission to modify unrelated reward, advertising, gameplay, platform account, certificate, or release configuration.
+- Full integration: read the canonical [cashout contract](../../modules/level-gated-cashout.md), [progression contract](../../modules/level-progression.md), and [implementation recipe](../../recipes/monetization/integrate-level-gated-cashout.md).
+- Incremental changes or audits: read the affected contract sections and their dependencies. An audit does not authorize implementation, and a small change does not require delivering the full foundation again.
+- Read [source evidence](references/source-evidence.md) only for provenance or comparison with MarbleSortBalls.
+- Read [fallback assets](references/fallback-ui-assets.md) when temporary assets are needed.
+- Select relevant verification from the single [acceptance checklist](references/acceptance-checklist.md).
 
-## Scope
-
-Deliver the minimum complete withdrawal foundation:
-
-```text
-user-scoped USD cash balance
-+ country/currency presentation
-+ configurable main-level eligibility and reductions
-+ accumulated unpaid qualifications
-+ HUD and withdrawal popups
-+ canReceive readiness notification
-+ showWithdraw/showWithdrawCallBack/ackWithdrawCallBack
-+ idempotent local transaction commit
-```
-
-Exclude reward amount algorithms, win reward curves, rewarded-ad multipliers, standard analytics events, and project-specific full-framework copying unless separately requested.
+The cashout module owns product defaults, scope exclusions, Native contracts, and transaction semantics. Do not maintain another copy here. This skill does not authorize unrelated reward, advertising, gameplay, account, certificate, or release changes.
 
 ## Project Mapping First
 
-Before writing code, inspect and map the target project's existing equivalents for:
+For full integration, map the following project equivalents before coding. For incremental work, inspect affected entries and dependencies:
 
 ```text
 Progression adapter
@@ -54,32 +37,9 @@ Initialization pipeline
 
 Reuse equivalent modules. Never create a second UI manager, save layer, Native receiver, currency service, or reward foundation merely to match MarbleSortBalls names.
 
-## Stable Product Defaults
+## Contract And Configuration
 
-- All levels and reduction nodes come from configuration.
-- Default configuration is in [`assets/config/withdrawal-config.example.json`](assets/config/withdrawal-config.example.json).
-- Eligibility means reaching a main level, not completing it.
-- Catch up every reached qualification after skips or migration.
-- Qualification count and successful transaction count are separate.
-- One unique transaction consumes one oldest qualification and clears the entire canonical USD balance.
-- Internal balance is USD; display and `showWithdraw.money` use configured local currency.
-- The top withdrawal entry remains clickable; the red dot indicates reached unpaid eligibility.
-- There are no `withdrawFail`, `withdrawCancel`, or Native page-close callbacks.
-- Do not add standard cashout analytics events.
-
-## Native Boundary
-
-After Config, Session, user data, and the Native receiver are ready, send parameterless `canReceive` once per App process when the first interactive main UI finishes initialization.
-
-Use the logical contract exactly:
-
-```text
-showWithdraw(localMoney, currentMainLevel, oldestUnpaidTarget, nextTarget)
-showWithdrawCallBack({ transactionId, amount? })
-ackWithdrawCallBack(transactionId)
-```
-
-Persist a valid new transaction and the zeroed balance before publishing state or sending ACK. Duplicate IDs only resend ACK. Invalid IDs, uninitialized services, and failed saves do not ACK. Use short click debounce only; do not wait indefinitely for a callback that Android does not send on cancel.
+Use the [canonical cashout module](../../modules/level-gated-cashout.md) for eligibility, balance, currency, Native readiness, callback and ACK rules. [Example configuration](assets/config/withdrawal-config.example.json) is an implementation aid; use the target project's configuration source and export pipeline.
 
 ## UI And Lanhu
 
@@ -95,13 +55,17 @@ Do not copy Unity `.meta` files, project Prefabs, namespaces, or source code fro
 
 ## Execution
 
+For an audit, inspect and report gaps without implementing changes. For implementation, select the affected steps below:
+
 1. Produce the project mapping and identify actual gaps.
 2. Implement configuration, state, storage, currency, progression adapter, Native boundary, and UI through project-owned entry points.
 3. Preserve unrelated user changes and follow target-project Unity tooling rules.
-4. Verify logic, persistence, UI lifecycle, Native packing, callback idempotency, and visual output.
+4. Use the acceptance checklist for affected behavior; reuse valid evidence under the execution rules. Full integration uses the full applicable baseline.
 5. State explicitly whether Android real-device withdrawal and ACK were verified or remain deferred.
 
 ## Output
+
+For full integration, the following fields are useful. For a focused change or audit, report only relevant results, evidence and remaining gaps.
 
 ```text
 ProjectMapping:

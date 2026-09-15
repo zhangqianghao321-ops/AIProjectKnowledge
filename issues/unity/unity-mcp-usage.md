@@ -36,7 +36,7 @@ Node 绝对路径是 Homebrew Apple Silicon 的已验证示例；其他机器应
 
 1. 一次 preflight 失败后，检查 profile 中的端口是否监听，并用 `--url` 绕过配置自动发现做一次直连工具调用。
 2. 端口与直连仍失败时，在 Unity MCP 面板 Stop → Start 一次，然后重做短 preflight。
-3. 仍失败就停止自动重试，保留 status、端口、直连和 Console 证据后回报。不连续长等待，不先重启 Unity。
+3. 仍失败就停止该连接的自动重试，保留已取得的 status、端口、直连和 Console 证据；无法取得的证据标明原因,不为补齐证据继续重试。不连续长等待，不先重启 Unity。按 `shared/workflow.md` 继续不依赖 MCP 的已授权工作。
 
 C# 编译或域重载会暂时中断连接。编译结束后先重做短 preflight；直接工具已恢复就不重启 server 或 Editor。
 
@@ -52,4 +52,4 @@ C# 编译或域重载会暂时中断连接。编译结束后先重做短 preflig
 - 三层配置的 host/port 一致。
 - `editor-application-get-state` 返回 structured success。
 - Console `Error`/`Exception` 查询本身返回 structured success；日志中的产品/编译错误应另行处理，不得与 MCP 连接失败混为一件事。
-- 任何修复或域重载后重复上述短 preflight。
+- 连接配置变化、域重载或连接失效后执行短 preflight；成功结果可复用,不因普通业务编辑或多份清单重复执行。

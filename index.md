@@ -4,13 +4,7 @@
 
 ## 使用顺序
 
-1. 真实项目任务先读项目内 `AGENTS.md` 或 `CLAUDE.md`。
-2. 再读本知识库 `AGENTS.md`。
-3. 根据项目路径读取对应 `project-profiles/*.md`。
-4. 根据任务类型读取下方功能索引中的 module truth source。
-5. 需要操作步骤时读取匹配 recipe。
-6. 修改代码后做可观察验证。
-7. 任务结束后执行 Knowledge Update Check。
+工作入口统一见 [AGENTS.md](AGENTS.md),授权、阻塞和验证规则见 [shared/workflow.md](shared/workflow.md)。本索引只负责按任务导航,不额外要求重复读取。
 
 ## 功能索引
 

@@ -15,7 +15,7 @@
 - UI 页面、HUD、弹窗、Tip、Loading、Guide 的层级和布局。
 - UI 脚本外壳、`SerializeField` 引用、按钮回调入口。
 - UI 注册到项目 `UIManager`、`UIController`、`UIRegistry` 或等价入口。
-- 截图对比、Console 检查和缺失脚本检查。
+- 按当前改动范围执行 UI module 验收。
 
 不做:
 
@@ -76,42 +76,16 @@ Screenshot verification method:
 - 颜色、透明度、字号、尺寸、图片和图层顺序以设计数据为准。
 - 设计稿固定文本在代码里只作为临时显示;最终文案接多语言 key。
 - 图片资源使用切图或项目已有 sprite。
-- 缺字体时使用项目指定 fallback;没有 fallback 时停下回报。
-- 截图法只用于用户明确要求先跑通的低精度版本。
+- 字体 fallback 和局部缺口按 UI module 执行。
+- 只有截图而无关键切图时,按资源准备 recipe 处理临时版本与最终视觉证据边界。
 
-## Unity UI Rules
+## 规则与验收入口
 
-- Runtime UI 通过统一 UI 入口打开。
-- 弹窗进入 `PopupLayer` 或项目等价层。
-- 不创建第二套 UI 生命周期。
-- 不给普通弹窗添加重复 `CanvasScaler`。
-- 纯装饰 Image 关闭 `RaycastTarget`。
-- 按钮内部图标和文本使用相对父节点坐标。
-- 文本容器必须能容纳最长本地化文案。
+UI 结构、局部阻塞和完整验收基线统一见 `/Users/zhangqiang/Documents/AIProjectKnowledge/modules/ui-system.md`。授权、验证范围和结束条件统一见 `/Users/zhangqiang/Documents/AIProjectKnowledge/shared/workflow.md`；本模板不维护额外停止条件或验收清单。
 
-## Stop Conditions
+UI 职责包括调用已有或本任务已授权的 adapter/facade。上面的“不做”限定 UI 层的实现责任,不禁止接口接线；底层 SDK/Native 实现由对应模块承担。缺口仅阻塞依赖部分。
 
-- 设计源无法访问。
-- 关键切图缺失。
-- 项目没有统一 UI 入口。
-- 任务要求新增业务规则或商业数值。
-- UI 需要 Native、广告或支付接口。
-- 生成 UI 会要求修改 Project Settings、包依赖或新增跨模块基础设施。
-
-## Self Check
-
-交付前逐项检查:
-
-- UI 入口正确。
-- prefab 路径正确。
-- script 路径正确。
-- 没有 Missing Script。
-- 没有重复 `CanvasScaler`。
-- Console 无新增 Error/Exception。
-- 截图已对比。
-- 动态字段没有写死。
-- 按钮回调只调用 adapter、facade 或项目 UI 层允许的入口。
-- 本次没有加入用户未要求的字段、参数、开关或抽象层。
+Workflow 是完整 UI 接入的操作顺序,增量任务选择相关步骤；无需因本模板再次执行已有有效检查。
 
 ## Report Format
 

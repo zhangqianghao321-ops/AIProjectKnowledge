@@ -199,12 +199,4 @@ Optional UI:
 
 ## Verification
 
-- 默认、一次降档、最深降档分别产生正确的首次目标和后续序列。
-- 正常逐关、跨多关和旧存档都能补齐资格，且每次会话最多自动展示一次 Available popup。
-- 资格数与交易数独立；积压资格按最早目标逐笔消费。
-- 新、重复、空、未初始化和保存失败回调符合 ACK 规则。
-- 新交易在一个保存边界内同时清零余额并保存交易 ID；发布事件发生在保存之后。
-- `canReceive` 在依赖就绪后发送，同一 App 进程只发送一次。
-- HUD 按用户国家显示货币，`showWithdraw` 四个参数含义正确。
-- Native 无回调时余额、资格和入口都保持可恢复。
-- UI 通过项目统一入口打开，无重复 Canvas/生命周期系统，临时资源可被蓝湖资产完整替换。
+业务验收断言统一维护在 [提现验收清单](../skills/level-gated-cashout/references/acceptance-checklist.md),其业务含义以本模块为准。验证选择与结束条件遵循 [执行规则](../shared/workflow.md)。

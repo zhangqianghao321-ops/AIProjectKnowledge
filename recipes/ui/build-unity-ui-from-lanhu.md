@@ -20,7 +20,7 @@
 
 ## Entry Gate
 
-必须取得上一流程的完整 handoff,且 `ReadyForPrefabBuild=true`。开始编辑前冻结:
+由 Agent 从现有设计证据整理上一流程的 handoff,接受等价资料；不要求用户重新填写。`ReadyForPrefabBuild=true` 表示相关制作条件就绪,缺口按 `modules/ui-system.md` 仅阻塞依赖部分。无动画等字段可标为不适用。记录:
 
 ```text
 TargetUI:
@@ -58,7 +58,7 @@ ScriptRoot:
 
 - `UIManager / UIRegistry / BasePopup` 可直接映射到本知识库默认职责。
 - `UIController / UIPage / UIPopup` 等视为等价入口,按目标项目事实接入。
-- 若项目仍由场景直连 Canvas,先建立或确认统一入口和层级挂点,不要继续扩散直连。
+- 若项目仍由场景直连 Canvas,先核实等价入口；授权范围内补最小入口和挂点。缺少必要授权时按 UI module 的局部阻塞规则处理。
 - 用户已经优化过现有 Prefab 时,先检查工作树差异并保留其布局和视觉修改。
 
 ## Template-First Option
@@ -77,18 +77,18 @@ templates/unity-ui/AdDebugPopupTemplate.cs
 
 模板只提供结构和业务锚点。当前蓝湖效果图、标注和切图拥有视觉决定权。
 
-## 45-Minute Execution Budget
+## 时间估计（非验收门禁）
 
 | 阶段 | 累计时间 | 必须产出 |
 | --- | ---: | --- |
 | 冻结合约 | 0–5 分钟 | 完整设计合约 |
 | 设计证据与项目映射 | 5–12 分钟 | 原图、切图、尺寸、1x/@2x、业务映射 |
 | 导入与制作 | 12–30 分钟 | 正确资源、层级、几何、引用、英文默认文案和真实动作 |
-| 视觉验收 | 30–38 分钟 | 精确分辨率截图和一次量化修正 |
+| 视觉验收 | 30–38 分钟 | 精确分辨率截图和必要的量化修正 |
 | 功能门禁 | 38–43 分钟 | 交互、本地化、Canvas/Missing/Console 检查 |
 | 收尾 | 43–45 分钟 | 场景干净、文档和 diff 边界确认 |
 
-时间预算是快速通道目标,不允许以猜测设计或跳过门禁换取速度。
+时间预算仅用于估计和进度沟通,超时不构成失败或停工条件；质量与验证结束条件遵循 `shared/workflow.md`。
 
 ## Build Steps
 
@@ -105,7 +105,7 @@ templates/unity-ui/AdDebugPopupTemplate.cs
 
    其他分辨率使用相同的“设计中心坐标转 Unity 中心原点”规则。嵌套节点先换算绝对坐标,再减父节点 anchored position。
 3. 创建最终层级和精确 RectTransform。全屏遮罩使用 stretch；顶部、底部、居中元素使用语义正确的 anchor。
-4. 普通页面/弹窗根节点不带 `Canvas`、`CanvasScaler`、`GraphicRaycaster`；目标项目有已记录例外时按项目事实执行,但绝不增加第二个 `CanvasScaler`。
+4. 按 `modules/ui-system.md` 的默认根组件规范及目标项目已记录例外设置组件。
 5. 设置设计切图、字体、颜色、描边、按钮、默认显隐和序列化引用。装饰 Image 关闭 `Raycast Target`。
 6. Prefab 内写入可读英文默认文案；运行时本地化覆盖。保留完整翻译,通过文本框、换行、padding、对齐和 Best Fit 适配。
 7. UI 控制器只负责数据刷新、按钮/关闭事件和 adapter/facade 调用；不内嵌奖励算法、广告 SDK 或 Native 解析。
@@ -113,23 +113,16 @@ templates/unity-ui/AdDebugPopupTemplate.cs
 9. 按 handoff 中确认的动画类型、方向和 pivot 实现。遮罩透明度放在 `Image.color.a`,淡入 `CanvasGroup.alpha` 终态为 `1`。
 10. 注册到项目统一 UI 和资源入口,保存 Prefab；进入 Play Mode 前完成 Unity 刷新和编译检查。
 
-### Pass B: 一次量化视觉修正
+### Pass B: 量化视觉修正
 
 1. 在准确设计分辨率下通过确定性预览入口打开 UI。优先在 UI 初始化完成后直接打开/实例化,不要过早强制触发玩法失败。
 2. 截取 Game View,对比面板边界、标题中心/基线、主插画或奖励、说明文案块、按钮边界/文字中心、关闭图标和遮罩明暗。
 3. 只修正测得的差值,不新增没有设计证据的装饰节点。
-4. 若仍有结构性差异,返回资源准备流程补证据,不要继续凭感觉调整。
+4. 依据 UI module 的 Design Verification 决定继续有依据的修正或回查缺失证据。
 
-## Functional Gate
+## Verification
 
-- 每个可见按钮调用用户确认的真实 adapter 方法。
-- 互斥动作共享防重复点击门禁,没有额外第三条流程。
-- 本地化能覆盖 Prefab 英文默认值,最长目标文案可完整显示。
-- 动画终态、方向和 pivot 正确；遮罩 `CanvasGroup.alpha=1`。
-- Prefab Canvas/CanvasScaler/GraphicRaycaster 数符合项目规则,默认均为 0。
-- Missing Script=0；运行时主 Canvas 默认=1。
-- 清理诊断噪音后 Console 新增 Error/Exception=0。
-- 退出 Play Mode 后活动场景不脏,重复打开不重复注册监听。
+使用 [UI module 的唯一验收基线](../../modules/ui-system.md#verification),按 [执行规则](../../shared/workflow.md) 选择相关项,不另运行重复清单。模板生成器的 `ValidateAll()` 只验证模板产物,不能替代运行时行为验收；其有效静态证据可以复用。
 
 ## Closeout
 
@@ -138,26 +131,11 @@ templates/unity-ui/AdDebugPopupTemplate.cs
 3. 检查工作树边界,只包含本 UI 及必要注册/文档改动。
 4. 是否提交 Git 由目标项目规则或用户要求决定。
 
-## Completion Metrics
+## 交付与局部阻塞
 
-```text
-TotalDuration <= 45 min
-TimeToFirstGameView <= 30 min
-MeasuredCorrectionPasses <= 1
-SpeculativeAssets = 0
-UserStructuralCorrections <= 1
-MissingScripts = 0
-ConsoleErrors = 0
-SceneDirty = false
-```
+记录已完成产物、相关验证证据与未验证原因。耗时和修正次数仅作观测指标。
 
-## Stop Conditions
-
-- `ReadyForPrefabBuild` 不为 `true`。
-- 关键设计资源、字体 fallback、按钮动作、关闭规则或动画 pivot 未确定。
-- 目标项目没有统一 UI 入口且用户要求直接上线。
-- 实现需要新增未授权的奖励规则、广告位、Native 接口或商业文案。
-- 视觉验收要求像素级,但证据不足以测量。
+阻塞条件统一见 [UI module](../../modules/ui-system.md#信息缺口与局部阻塞)。无需为已授权的真实 adapter 方法再次请求确认。
 
 ## Forbidden
 

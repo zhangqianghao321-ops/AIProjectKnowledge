@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-09-15
+
+- 按用户对 AGENTS/Skill 审计的修改授权实施 Level 3 指令治理调整：`shared/workflow.md` 成为授权延续、局部阻塞、验证范围与结束条件的唯一来源；缩减根入口和模板重复阅读,调整知识提案授权/去重与按影响范围的一致性检查。
+- 合并提现验收到 Skill acceptance checklist,Skill 和 module/recipe 引用该清单；保留业务合同、显式调用策略、交易幂等及 Android Deferred 边界。明确 MCP 本地连接配置授权范围与单次重连后的独立工作。
+- UI 验收和阻塞条件集中到 `modules/ui-system.md`,同步蓝湖 recipe、快速参考和 UI 模板；允许项目组件例外、等价设计资料与不适用字段,时间/修正次数改为观测指标。事实证据与行为授权分离,允许有证据范围的不确定陈述。
+- 迁移范围为本知识库文档及本地 Skill；未同步其他游戏仓库已复制的模板,未改变游戏运行代码或业务协议。审计提案记录在 `inbox/proposals/2026-09-15-agent-skill-rule-audit.md`。
+
 ## 2026-09-04
 
 - Level 2 扩展：重写 `issues/unity/unity-mcp-usage.md`，固定 HTTP 单端点一致、Node 版本与显式稳定运行时、直接工具结果权威性、短 preflight、单次重连停止条件、域重载恢复与进程/沙箱误报边界；`recipes/project-onboarding/onboard-unity-project.md` 只引用 canonical issue 并加入 preflight，新增可复用 `skills/unity-mcp-setup/SKILL.md`。

@@ -11,4 +11,6 @@ description: Diagnose or stabilize Unity MCP HTTP connectivity for a project whe
 4. Keep Unity UserSettings, `.mcp.json`, and `.codex/config.toml` on the same host/port, using each client's required URL form.
 5. Run the short preflight and obey the canonical one-reconnect stop condition. Treat direct HTTP tool results as authoritative.
 
-Do not modify Unity project settings, packages, business code, or local authentication tokens unless the user separately authorizes them.
+When the user requests MCP setup or repair, endpoint changes in Unity UserSettings and matching local client configuration are within that task. This does not imply permission to change PlayerSettings, packages, business code or authentication tokens; use the actual existing authorization under [execution rules](../../shared/workflow.md), without requesting it twice.
+
+The reconnect limit ends connection recovery attempts. Continue authorized work that does not depend on MCP and report the remaining tool-dependent verification gap.

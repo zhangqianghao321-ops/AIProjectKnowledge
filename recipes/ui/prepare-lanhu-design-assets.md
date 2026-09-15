@@ -82,7 +82,7 @@ GameplayContentSource:
 ReadyForPrefabBuild:
 ```
 
-`ReadyForPrefabBuild` 只有在关键资源、排除项、动态字段和交互边界明确后才能设为 `true`。
+`ReadyForPrefabBuild` 表示相关制作条件已具备,由 Agent 根据现有资料判断。等价资料可直接整理为 handoff,不适用字段标明原因；部分缺口遵循 UI module 的局部阻塞规则。
 
 ## Verification
 
@@ -92,10 +92,6 @@ ReadyForPrefabBuild:
 - 资源按功能归档,复用项与缺失项已列明。
 - 文档中不存在 Cookie、token 或私有下载链接。
 
-## Stop Conditions
+## 局部阻塞
 
-- 蓝湖无法访问且没有截图或导出数据。
-- 关键切图缺失,又不能合法地从原图裁切或使用真实玩法画面。
-- 字体缺失且目标项目没有可接受 fallback。
-- 按钮行为、关闭行为或动画类型/pivot 存在会改变实现的歧义。
-- 用户要求像素级最终交付,但只有截图级证据。
+统一遵循 [UI module 的信息缺口与局部阻塞](../../modules/ui-system.md#信息缺口与局部阻塞)。缺少设计证据时先检查已有导出和项目允许的 fallback；像素级最终交付证据不足则保留缺口,继续独立工作。

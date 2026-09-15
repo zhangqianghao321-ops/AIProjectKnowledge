@@ -4,59 +4,33 @@
 
 本知识库是 AI 可执行、可审慎进化、单一真相源的项目知识库。工作目标是减少用户重复描述,并让每次项目经验可以安全沉淀。
 
-## 工作前必须读取
+## 工作入口
 
-1. `index.md`
-2. `_system/evolution-rules.md`
-3. `_system/update-policy.md`
-4. `_system/consistency-check.md`
-5. 当前项目对应的 `project-profiles/*.md`
-6. 当前任务相关的 `modules/`、`engines/`、`recipes/`、`issues/`
+1. 真实项目先读项目根目录 `AGENTS.md` 或 `CLAUDE.md`,再读本文件。
+2. 读取 [index.md](index.md) 定位适用 profile 和当前任务相关 module、engine、recipe、issue；没有匹配 profile 时依据项目文件继续,不套用其他项目。
+3. 按 [shared/workflow.md](shared/workflow.md) 执行授权判断、局部阻塞处理和验证。该文件是执行流程的唯一真相源。
+4. 修改知识库时读取 `_system/evolution-rules.md`、`_system/update-policy.md`、`_system/consistency-check.md`；出现规则冲突时再读 `_system/conflict-resolution.md`。
 
-如果正在真实项目中工作,还必须优先读取该项目根目录的 `AGENTS.md` 或 `CLAUDE.md`。项目内文档优先描述项目事实,本知识库提供全局规则和模板。
-
-## 默认决策顺序
-
-1. 先判断项目类型: Unity / Cocos / 其他。
-2. 读取项目 profile,确认项目路径、引擎版本、框架版本和特殊规则。
-3. 读取模块真相源,不要只依赖 recipe。
-4. 读取匹配 recipe,按步骤实施。
-5. 检查相关 issue,避免重复踩坑。
-6. 修改代码后做可观察验证。
-7. 任务结束后执行 Knowledge Update Check。
+同一任务已读且未变化的文档不重复读取。纯知识库任务不强制匹配游戏 profile。
 
 ## 工具选择
 
-- 已验证收益:相比不指定 Excel 操作方式,明确使用 Python 直接处理可缩短约 5-10 分钟。
 - 操作 Excel 文件时,包括读取、写入、批量修改、公式或格式调整和结果校验,必须直接使用 Python 处理。
 - 项目已有 Python 导表或 Excel 处理脚本时,必须优先调用现有脚本;现有脚本不满足需求时,再编写最小范围的 Python 脚本补充能力。
 - 不要省略 Excel 操作方式,也不要把打开 Excel 应用后手工编辑作为默认方案。
 
 ## Knowledge Update Check
 
-每个项目任务结束后,必须判断是否产生可复用知识。
+每个项目任务结束后判断是否产生可复用知识；无新知识时无需创建文档。
 
-可以更新知识库的情况:
-
-- 框架规则变得更清楚。
-- 出现新的高复用需求模式。
-- 修复了会跨项目重复出现的问题。
-- 发现项目特有约束。
-- 发现现有文档过时、含糊或冲突。
-
-禁止直接更新稳定文档的情况:
-
-- 新知识只来自一次偶然现象,无法判断是否通用。
-- 新规则会改变 `modules/` 或 `engines/` 中已有规则。
-- 不确定这是通用规则、引擎规则还是项目差异。
-- 需要用户确认商业规则、SDK 账号、删除风险或设计取舍。
-
-遇到禁止情况时,写入 `inbox/proposals/`,并在最终回复中说明等待确认点。
+更新等级、既有授权、proposal 去重和稳定区准入统一遵循 [_system/evolution-rules.md](_system/evolution-rules.md)。知识更新的待决定事项不阻塞原任务中可以独立完成的工作。
 
 ## 单一真相源
 
-稳定规则只能放在一个主文档中。
+稳定规则只能放在一个主文档中。Skill 和模板负责路由与编排,需要摘要时标明以真相源为准,不另维护业务合同或验收清单。
 
+- 授权、阻塞、验证范围和结束条件: `shared/workflow.md`
+- 知识演进与提案准入: `_system/evolution-rules.md`
 - UI 规则: `modules/ui-system.md`
 - 资源规则: `modules/resource-system.md`
 - 配置规则: `modules/config-system.md`

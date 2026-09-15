@@ -10,12 +10,7 @@
 
 ## Default
 
-1. 进入真实项目工作时,先读取当前项目根目录的 `AGENTS.md` 或 `CLAUDE.md`;如果二者都不存在,读取本文件后继续下一步。
-2. 读取 `/Users/zhangqiang/Documents/AIProjectKnowledge/AGENTS.md`。
-3. 根据当前项目路径匹配 `/Users/zhangqiang/Documents/AIProjectKnowledge/project-profiles/*.md`。
-4. 只读取当前任务相关的 `modules/`、`engines/`、`recipes/`、`issues/`。
-5. 项目内文档和代码优先描述项目事实;全局知识库提供跨项目规则、模板和问题手册。
-6. 任务结束后执行 Knowledge Update Check。
+真实项目先读其根目录 AGENTS.md 或 CLAUDE.md,再按 `/Users/zhangqiang/Documents/AIProjectKnowledge/AGENTS.md` 路由。已读且未变化的文件不重读；本入口不追加另一套流程。
 
 ## Exception
 

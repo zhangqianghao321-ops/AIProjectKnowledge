@@ -16,7 +16,9 @@
 - Native facade、统一 receiver、Android 实际桥接类与打包方式。
 - 本次设计师蓝湖效果图或等价正式设计资产；未提供时使用 Skill 临时资源。
 
-不要向用户询问能从项目文件、代码或工具中确认的事实。只有平台协议与本模块不一致、项目没有可映射的用户存档/Native 基础层，或蓝湖与业务节点存在实质冲突时暂停确认。
+授权和局部阻塞遵循 `shared/workflow.md`。协议不一致、基础层缺失或设计与业务冲突时先检查已有决定与授权；仅对无法自行确定的必要决定向用户询问,并继续独立工作。缺失基础层的最小补充实现已在授权范围内时直接实施。
+
+以下是完整接入流程；增量修改仅选择相关步骤。步骤中的业务摘要以 Related Modules 的真相源为准。
 
 ## Related Modules
 
@@ -116,24 +118,13 @@ DeferredExternalChecks:
     - 所有事件监听必须成对解绑；应用会话重新开始时只重置 Popup 限流，不重置持久状态。
 
 12. **验证并记录**
-    - 执行下方 Checklist 和 Skill 的 `references/acceptance-checklist.md`。
+    - 按 `shared/workflow.md` 选择并执行唯一的 [提现验收清单](../../skills/level-gated-cashout/references/acceptance-checklist.md),复用同一证据。
     - 正式蓝湖未提供时，在交付记录中列出临时资产和替换入口。
     - Android 壳真实提现页、回调与 ACK 未跑真机时必须标为外部验证缺口，不能用 Editor mock 宣称完成。
 
-## Checklist
+## Acceptance
 
-- 默认配置产生 `12`；到达 3/4 后分别产生 `8/6`，最深降档后序列为 `6/16/26/36`。
-- 首次成功提现后降档不再变化。
-- 当前大关跨越多个目标时一次补齐全部资格，只自动展示一次 Available popup。
-- 资格积压时 HUD、红点、Popup View 和 Native 参数都指向最早未提现目标。
-- `canReceive` 依赖就绪后发送，单进程只发送一次。
-- `showWithdraw` 的 `money/currentLevel/targetLevel/nextTargetLevel` 类型和含义正确。
-- 新、重复、非法、未初始化、保存失败交易符合 ACK 规则。
-- 新交易余额清零和交易记录处于同一保存边界。
-- Native 无回调后可以再次打开提现页，不存在永久交互锁。
-- UI 通过统一入口打开，序列化引用完整，无 Missing Script 或重复 Canvas。
-- 蓝湖稿优先；临时资源没有被误标为正式设计。
-- Console 无新增 Error/Exception，Play Mode 退出后场景没有意外 dirty。
+验收断言统一维护在 [提现验收清单](../../skills/level-gated-cashout/references/acceptance-checklist.md)。本 recipe 不维护第二份清单。
 
 ## Forbidden
 
@@ -147,11 +138,4 @@ DeferredExternalChecks:
 
 ## Verification
 
-至少提供：
-
-- 纯逻辑测试：配置、降档、追赶、积压、事务幂等和迁移。
-- Unity 静态检查：UI 注册、Prefab 根组件、引用和资源路径。
-- Play Mode：初始化顺序、HUD、两个 Popup、单次 `canReceive`、四参数调用、回调结算与重新进入。
-- 存档恢复：重启、切换 mock 用户和旧成功次数迁移。
-- 视觉：目标分辨率截图，与本次蓝湖或临时参考逐项对比。
-- Android：条件允许时验证真实页面、成功回调、重复回调和 ACK；未执行则明确 Deferred。
+验证范围与结束条件遵循 [执行规则](../../shared/workflow.md),具体项目使用上面的唯一验收清单。Editor mock 不能证明 Android 真实提现与 ACK；未跑设备时保留 Deferred。
