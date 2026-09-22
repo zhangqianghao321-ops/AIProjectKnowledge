@@ -13,3 +13,5 @@
 项目内文档和代码优先描述项目事实;全局知识库提供跨项目规则、模板和问题手册。
 
 任务结束后执行 Knowledge Update Check。
+
+项目接入时填写：当前分支文档入口、唯一任务记录位置、必要验证命令。需要分支无关发布时按知识库 `recipes/project-onboarding/adopt-shared-workflow.md` 适配，并记录已安装版本与检查入口；未部署不能声称自动生效。

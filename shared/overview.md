@@ -11,19 +11,12 @@
 
 ## 分层
 
-```text
-User Request
--> Project Profile
--> Engine Rules
--> Module Rules
--> Recipe
--> Project Code
--> Verification
--> Knowledge Update Check
-```
+入口读取项目约束与 [知识库入口](../AGENTS.md)，依据 [冲突规则](../_system/conflict-resolution.md) 处理优先级。执行由 [统一流程](workflow.md) 约束，按任务读取 profile、engine、module，再通过 recipe 实施和验证。此处是阅读路由，不是让 profile 覆盖用户授权。
+
 
 ## 抽象边界
 
+- `shared/`: 跨项目执行与编码规则，工作流只维护一份。
 - `modules/`: 统一框架模块职责。
 - `engines/`: Unity/Cocos 的引擎落地规则。
 - `recipes/`: 高相似需求的实现流程。

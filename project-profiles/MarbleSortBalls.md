@@ -2,11 +2,13 @@
 status: active
 engine: unity
 project_path: /Users/zhangqiang/Desktop/work/MarbleSortBalls
-last_updated: 2026-09-04
+last_updated: 2026-09-22
 confidence: high
 ---
 
 # MarbleSortBalls
+
+> 范围：以下业务、路径和运行数据主要为 2026-09-04 及更早快照；多产品分支可能不同。2026-09-22 本轮只复核工作流入口与构建规则，不代表重新验收全部业务事实。执行时以当前分支项目文档和代码为准。
 
 ## Purpose
 
@@ -90,7 +92,7 @@ Game.unity loaded
 ## Special Rules
 
 - Project `AGENTS.md` is the primary source for current facts; this profile records stable project differences.
-- All Unity state-changing or validation operations must run through Unity MCP, including assets, scenes, prefabs, components, Play Mode, BuildTarget, PlayerSettings, export, and Unity build entry points. Do not invoke Unity batchmode or operate the Editor directly; Git, Gradle, adb, and ordinary file inspection remain separate tools.
+- Unity 操作按当前项目 AGENTS.md 和构建脚本执行；常规编辑与验证使用 Unity MCP。项目允许的 unity_build.sh 构建例外需按 Editor 状态选择路径，不能用本 profile 的旧禁令覆盖当前明确例外。
 - New storage uses `ProjectPrefs` over Unity `PlayerPrefs`; do not use ES3.
 - Native receive GameObject/class name is `ReceiveEventManager`.
 - Localization placeholders use `{0}`,`{1}`,`{2}`.
@@ -102,7 +104,7 @@ Game.unity loaded
 - Excel source tables include `Tools/config/config.xlsx`, `language.xlsx`, `Reward_first.xlsx`, `Reward_second.xlsx`, `LevelGroupRule.xlsx`, `LevelProgression.xlsx` and `WithdrawalConfig.xlsx`; `./gen_config.sh --check` verifies committed runtime JSON.
 - CashOut uses reached main-level eligibility. Default first target is 12, level 3/4 reductions are 8/6, and later targets add 10. Eligibility progress and unique successful transaction IDs are stored separately.
 - Withdrawal Native contract is `canReceive` once after the first home UI initialization, four-argument `showWithdraw`, `showWithdrawCallBack` with a unique transaction ID, and save-before-`ackWithdrawCallBack`.
-- Stage 19B historically used project `unity_build.sh`, IL2CPP ARMv7/ARM64, minSdk 26, targetSdk 35, and restored `StandaloneOSX` after syncing the common shell. Do not run its direct Unity batchmode path again; the next export must route all Unity operations through Unity MCP, while Gradle/adb may remain command-line steps.
+- Stage 19B historically used project `unity_build.sh`, IL2CPP ARMv7/ARM64, minSdk 26, targetSdk 35, and restored `StandaloneOSX` after syncing the common shell. This is historical build evidence; current exports follow the current branch AGENTS.md and unity_build.sh policy.
 - Android Graphics APIs 当前必须手动仅保留 `OpenGLES3`，并关闭 `Auto Graphics API`、移除/禁用 `Vulkan`。Pixel 2 XL（Android 11 / Adreno / 1440×2880 / 560dpi）在 Vulkan 路径出现内容不显示，切换为仅 OpenGLES3 后已真机验证恢复；未经 Pixel 2 XL 或同类 Android 11 Adreno 设备 A/B 验证不得恢复 Vulkan 或自动选择。
 
 ## Do Not
@@ -116,7 +118,9 @@ Game.unity loaded
 - Do not treat Editor/Play Mode withdrawal mocks as Android real-page, callback or ACK validation.
 - Do not manually edit or commit generated `*.csproj` or machine-local `UserSettings/`.
 
-## Validation
+## 历史验证记录
+
+以下包名、壳路径和结果仅对应所列历史构建，不作为当前交付配置或当前全部通过的证明。
 
 - Unity MCP endpoint `23723` reachable.
 - Editor idle after validation; `Game.unity` loaded and not dirty.
@@ -146,3 +150,10 @@ Game.unity loaded
 - `/Users/zhangqiang/Desktop/work/MarbleSortBalls/docs/withdrawal-level-requirements-2026-08-26.md`
 - `/Users/zhangqiang/Desktop/work/MarbleSortBalls/docs/withdrawal-popup-lanhu-2026-08-28.md`
 - `/Users/zhangqiang/Desktop/work/MarbleSortBalls/docs/native-bridge.md`
+
+## 共享工作流实战（2026-09-22）
+
+- 仓库 common-dir 的 `workflow-shared/current` 发布 v2，本地生成入口连接共享规则；检查在 `marble-reward-sort` 通过，该分支无需合入治理源码提交 `8757e3f`。
+- 通用规则与产品分支分离，配置导表、产品政策及任务状态由当前分支提供。此机制属于本仓库本地部署，不代表其他项目或新 clone 自动安装。
+- 多轮任务已有接续证据，但测试现场保护曾失败，部分已实施任务存在收尾状态过期，不能以流程存在宣称所有任务完全闭环。
+- 通用接入见 [共享工作流 recipe](../recipes/project-onboarding/adopt-shared-workflow.md)，事故边界见 [存档备份问题](../issues/unity/test-save-backup-restore.md)。
