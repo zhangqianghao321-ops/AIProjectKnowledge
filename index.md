@@ -138,6 +138,9 @@
 
 ## 提案与整理记录
 
+- [BlockPuzzle 复盘示例与案例](inbox/observations/2026-12-03-blockpuzzle-examples.md)：强制引导、连续升档、领奖中间帧与广告回调。
+
 - [2026-09-22 工作流复用与知识库梳理](inbox/proposals/2026-09-22-workflow-reuse/tasks.md)：本轮已授权实施，状态见唯一任务记录。
+- [2026-12-03 主流程改版时核对埋点和旧测试](inbox/proposals/2026-12-03-gameplay-analytics-regression.md)：待评估，供下一张匹配工单试用。
 - [2026-09-15 Agent/Skill 审计](inbox/proposals/2026-09-15-agent-skill-rule-audit.md)：已实施；正文保留修改前历史证据。
 - [2026-07-22 启动配置提案](inbox/proposals/2026-07-22-unity-bootstrap-session-config.md)：proposed；采用前与当前模块规则核对，不作为当前未完成任务指令。

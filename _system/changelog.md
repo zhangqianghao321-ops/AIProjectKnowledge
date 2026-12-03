@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-03
+
+- 收录 [BlockPuzzle 两个验收示例与两个故障案例](../inbox/observations/2026-12-03-blockpuzzle-examples.md)，将[改版埋点与旧测试](../inbox/proposals/2026-12-03-gameplay-analytics-regression.md)登记为待评估提案。
+
 ## 2026-09-22
 
 - 按用户授权补充 MarbleSortBalls 实战工作方案并梳理知识库：统一流程增加同一任务接续、分支边界、测试备份可恢复门禁和提交后收尾；新增跨项目接入 recipe、接续模板与存档备份失败案例。属于已授权的流程规则扩展，不改业务合同。
