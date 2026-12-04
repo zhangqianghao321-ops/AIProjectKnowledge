@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04
+
+- [复盘岗位](../templates/retrospective-agent-template.md)补充返工归因依据，[共享工作流](../shared/workflow.md)明确由主 Agent 同步被替代的业务口径。[BlockPuzzle 案例](../inbox/observations/2026-12-03-blockpuzzle-examples.md)补入飞行图标落点、长账号字号，并标明连续升档示例的版本变化。
+
 ## 2026-12-03
 
 - 收录 [BlockPuzzle 两个验收示例与两个故障案例](../inbox/observations/2026-12-03-blockpuzzle-examples.md)，将[改版埋点与旧测试](../inbox/proposals/2026-12-03-gameplay-analytics-regression.md)登记为待评估提案。

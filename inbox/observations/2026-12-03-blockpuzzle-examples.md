@@ -1,4 +1,4 @@
-# BlockPuzzle 复盘：两个验收示例与两个故障案例
+# BlockPuzzle 复盘：验收示例与故障案例
 
 以下材料来自 2026 年 12 月 3 日的[项目全周期复盘](/Users/zhangqiang/Desktop/work/BlockEase/docs/project-retrospective-2026-12-03.md)。使用示例时，预期行为和数值以目标项目的合同为准。
 
@@ -10,13 +10,21 @@
 
 ## 连续两次升档
 
-QA 验证累计量、阶段增量和局末总量时，选择能让几种含义产生不同结果的样本。先按合同算出预期，再用同一存档连续跨两次门槛并结算。BlockPuzzle 同局 2000 分首次升档传 2000，8000 分再次升档传 6000，9500 分结算传 9500。逐次核对游戏状态和实际报文，第二次升档就能发现误传本局总分的问题。[样例所属项目合同](/Users/zhangqiang/Desktop/work/BlockEase/docs/android-api.md)
+QA 验证累计量、阶段增量和局末总量时，选择能让几种含义产生不同结果的样本。先按合同算出预期，再用同一存档连续跨两次门槛并结算。12 月 3 日曾约定第二次升档传两次之间新增的 6000 分。12 月 4 日改为每次上报本局总分：同局在 2000、8000 分两次显示倍率弹窗，分别上报 2000、8000；9500 分结算上报 9500。用第二条报文区分这两个版本。[样例所属项目合同](/Users/zhangqiang/Desktop/work/BlockEase/docs/android-api.md)
 
 ## 领奖中间帧
 
 首页静止时样式正确，领奖时临时模板却把两枚 Withdraw 的字缩小并切换为黑色描边，金币底板也出现重边。返修时固定巴西币种和最终余额 `R$231.60 / 420`，分别截取静止、收集中、归位首帧和稳定帧的同一顶部区域。[改前同场对照](/Users/zhangqiang/Desktop/work/BlockEase/artifacts/blockpuzzle/20261203-hud-font-return/baseline/top-before-during-after.png)
 
 修复后静止、归位首帧和稳定帧的同值裁片哈希一致，收集中另有截图和连续录屏。独立 QA 还发现并复验了取消后节点残留。证据来自隔离 Editor。该次返修验证了中间帧对照的诊断作用；首次交付前能否主动发现，留待下一张同类工单观察。[修后报告](/Users/zhangqiang/Desktop/work/BlockEase/artifacts/blockpuzzle/20261203-hud-font-return/fixed/hud-fixed.txt) · [连续录屏](/Users/zhangqiang/Desktop/work/BlockEase/artifacts/blockpuzzle/20261203-hud-font-return/fixed/hud-collection.mp4)
+
+## 飞行图标与首页落点
+
+玩家要求旋转道具收集图标与首页一致。第一次修复换了飞行中的箭头，抵达时旧目标控件再次出现。复验时从实际领取按钮触发，在同一次收集中对照飞行箭头、抵达时的按钮和动画结束后的首页。通过条件是箭头样式与首页一致，抵达时只显示首页按钮。[项目复盘](/Users/zhangqiang/Desktop/work/BlockEase/docs/project-retrospective-2026-12-03.md)
+
+## 长账号触发回执字号缩放
+
+金币回执的收款账号和手续费两行分别自动缩放，即使配置相同的字号上限，长账号也会让第一行字面更小。复验时用能触发缩放的长账号打开回执，在同一张运行截图中比较两行标签和值，并核对账号能否完整显示。再以短账号作对照。[项目回执复验记录](/Users/zhangqiang/Desktop/work/BlockEase/docs/tasks.md)
 
 ## 转盘广告回调
 
