@@ -1,6 +1,8 @@
 # BlockPuzzle 复盘：验收示例与故障案例
 
-以下材料来自 2026 年 12 月 3 日的[项目全周期复盘](/Users/zhangqiang/Desktop/work/BlockEase/docs/project-retrospective-2026-12-03.md)。使用示例时，预期行为和数值以目标项目的合同为准。
+以下材料来自 2026 年 12 月 3 日的[项目全周期复盘](evidence/blockpuzzle/project-retrospective-2026-12-03.md.txt)。使用示例时，预期行为和数值以目标项目的合同为准。
+
+链接保存原文的纯文本快照，包含 12 月 4 日对旋转图标落点的补记。在 BlockEase 仓库执行 `git show c805325:docs/project-retrospective-2026-12-03.md` 可取回相同内容；原文内的相对路径以该版本的 `docs/` 为基准。
 
 ## 强制操作引导
 
@@ -20,7 +22,7 @@ QA 验证累计量、阶段增量和局末总量时，选择能让几种含义�
 
 ## 飞行图标与首页落点
 
-玩家要求旋转道具收集图标与首页一致。第一次修复换了飞行中的箭头，抵达时旧目标控件再次出现。复验时从实际领取按钮触发，在同一次收集中对照飞行箭头、抵达时的按钮和动画结束后的首页。通过条件是箭头样式与首页一致，抵达时只显示首页按钮。[项目复盘](/Users/zhangqiang/Desktop/work/BlockEase/docs/project-retrospective-2026-12-03.md)
+玩家要求旋转道具收集图标与首页一致。第一次修复换了飞行中的箭头，抵达时旧目标控件再次出现。复验时从实际领取按钮触发，在同一次收集中对照飞行箭头、抵达时的按钮和动画结束后的首页。通过条件是箭头样式与首页一致，抵达时只显示首页按钮。[项目复盘](evidence/blockpuzzle/project-retrospective-2026-12-03.md.txt)
 
 ## 长账号触发回执字号缩放
 
