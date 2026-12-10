@@ -8,7 +8,7 @@
 
 1. 真实项目先读项目根目录 `AGENTS.md` 或 `CLAUDE.md`,再读本文件。
 2. 读取 [index.md](index.md) 定位适用 profile 和当前任务相关 module、engine、recipe、issue；没有匹配 profile 时依据项目文件继续,不套用其他项目。
-3. 按 [shared/workflow.md](shared/workflow.md) 执行授权判断、局部阻塞处理和验证。该文件是执行流程的唯一真相源。
+3. 先读[共享工作流入口](shared/workflow.md)，命中专项条件时再读所链接的对应章节。通用执行规则以这套工作流为准。
 4. 修改知识库时读取 `_system/evolution-rules.md`、`_system/update-policy.md`、`_system/consistency-check.md`；出现规则冲突时再读 `_system/conflict-resolution.md`。
 
 同一任务已读且未变化的文档不重复读取。纯知识库任务不强制匹配游戏 profile。
