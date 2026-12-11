@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using TMPro;
 using UIAgent.Templates;
 using UnityEditor;
 using UnityEngine;
@@ -27,8 +28,6 @@ public static class UGUITemplateGenerator
     private static readonly Color GreenColor = new Color(0.16f, 0.62f, 0.29f, 1f);
     private static readonly Color RedColor = new Color(0.78f, 0.2f, 0.2f, 1f);
 
-    private static Font BuiltinFont => Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-
     [MenuItem("Tools/UI Agent/Generate All UGUI Templates")]
     public static void GenerateAll()
     {
@@ -46,6 +45,8 @@ public static class UGUITemplateGenerator
     public static string Generate(UGUITemplateKind kind, string outputPath)
     {
         EnsureOutputDirectory();
+        if (TMP_Settings.instance == null || TMP_Settings.defaultFontAsset == null)
+            throw new InvalidOperationException("Configure the default TMP font asset before generating templates.");
         var root = Build(kind);
         var path = string.IsNullOrWhiteSpace(outputPath)
             ? OutputDirectory + "/Template" + kind + ".prefab"
@@ -91,11 +92,14 @@ public static class UGUITemplateGenerator
             var scalerCount = prefab.GetComponentsInChildren<CanvasScaler>(true).Length;
             var raycasterCount = prefab.GetComponentsInChildren<GraphicRaycaster>(true).Length;
             var missingCount = CountMissingScripts(prefab.transform);
-            var badFonts = prefab.GetComponentsInChildren<Text>(true).Count(text => text.font == null || text.font != BuiltinFont);
+            var labels = prefab.GetComponentsInChildren<TextMeshProUGUI>(true);
+            if (labels.Length == 0) errors.Add(entry.Key + ": missing TMP labels");
+            if (prefab.GetComponentsInChildren<Text>(true).Length != 0) errors.Add(entry.Key + ": legacy Text found");
+            var badFonts = labels.Count(label => label.font == null);
             if (canvasCount != 0 || scalerCount != 0 || raycasterCount != 0)
                 errors.Add(string.Format("{0}: Canvas={1}, CanvasScaler={2}, GraphicRaycaster={3}", entry.Key, canvasCount, scalerCount, raycasterCount));
             if (missingCount != 0) errors.Add(entry.Key + ": missing scripts=" + missingCount);
-            if (badFonts != 0) errors.Add(entry.Key + ": non-LegacyRuntime fonts=" + badFonts);
+            if (badFonts != 0) errors.Add(entry.Key + ": missing TMP font assets=" + badFonts);
             foreach (var requiredPath in entry.Value)
             {
                 if (prefab.transform.Find(requiredPath) == null) errors.Add(entry.Key + ": missing node " + requiredPath);
@@ -147,9 +151,9 @@ public static class UGUITemplateGenerator
         var panel = CreateImage(root.transform, "Panel", PanelColor, new Vector2(780f, 1050f), Vector2.zero, true);
         CreateText(panel.transform, "Title", "SETTINGS", 64, Color.white, new Vector2(680f, 110f), new Vector2(0f, 420f));
         CreateButton(panel.transform, "CloseButton", "X", RedColor, new Vector2(92f, 92f), new Vector2(325f, 430f));
-        CreateText(panel.transform, "SoundLabel", "SOUND", 42, Color.white, new Vector2(360f, 90f), new Vector2(-150f, 220f), TextAnchor.MiddleLeft);
+        CreateText(panel.transform, "SoundLabel", "SOUND", 42, Color.white, new Vector2(360f, 90f), new Vector2(-150f, 220f), TextAlignmentOptions.Left);
         CreateToggle(panel.transform, "SoundToggle", true, new Vector2(170f, 82f), new Vector2(240f, 220f));
-        CreateText(panel.transform, "MusicLabel", "MUSIC", 42, Color.white, new Vector2(360f, 90f), new Vector2(-150f, 60f), TextAnchor.MiddleLeft);
+        CreateText(panel.transform, "MusicLabel", "MUSIC", 42, Color.white, new Vector2(360f, 90f), new Vector2(-150f, 60f), TextAlignmentOptions.Left);
         CreateToggle(panel.transform, "MusicToggle", true, new Vector2(170f, 82f), new Vector2(240f, 60f));
         CreateButton(panel.transform, "PrivacyButton", "PRIVACY POLICY", PanelLightColor, new Vector2(600f, 105f), new Vector2(0f, -190f));
         CreateButton(panel.transform, "TermsButton", "TERMS OF USE", PanelLightColor, new Vector2(600f, 105f), new Vector2(0f, -335f));
@@ -203,7 +207,7 @@ public static class UGUITemplateGenerator
         var root = CreateRoot("TemplateTopBalance", topBar: true);
         var currencyBar = CreateImage(root.transform, "CurrencyBar", PanelColor, new Vector2(760f, 126f), new Vector2(0f, -84f), true, false, new Vector2(0.5f, 1f));
         CreateImage(currencyBar.transform, "CurrencyIcon", AccentColor, new Vector2(100f, 100f), new Vector2(-315f, 0f), false);
-        CreateText(currencyBar.transform, "BalanceText", "$0.00", 46, Color.white, new Vector2(360f, 90f), new Vector2(-80f, 0f), TextAnchor.MiddleLeft);
+        CreateText(currencyBar.transform, "BalanceText", "$0.00", 46, Color.white, new Vector2(360f, 90f), new Vector2(-80f, 0f), TextAlignmentOptions.Left);
         CreateButton(currencyBar.transform, "CashOutButton", "CASH OUT", GreenColor, new Vector2(230f, 94f), new Vector2(245f, 0f));
         var bubble = CreateImage(root.transform, "DiffBubble", PanelLightColor, new Vector2(620f, 96f), new Vector2(0f, -208f), false, false, new Vector2(0.5f, 1f));
         CreateText(bubble.transform, "DiffBubbleText", "$0.00 TO CASH OUT", 30, Color.white, new Vector2(580f, 76f), Vector2.zero);
@@ -271,21 +275,21 @@ public static class UGUITemplateGenerator
         return image;
     }
 
-    private static Text CreateText(Transform parent, string name, string value, int fontSize, Color color, Vector2 size, Vector2 position, TextAnchor alignment = TextAnchor.MiddleCenter)
+    private static TextMeshProUGUI CreateText(Transform parent, string name, string value, int fontSize, Color color, Vector2 size, Vector2 position, TextAlignmentOptions alignment = TextAlignmentOptions.Center)
     {
         var rect = CreateRect(parent, name, size, position);
-        var text = rect.gameObject.AddComponent<Text>();
-        text.font = BuiltinFont;
+        var text = rect.gameObject.AddComponent<TextMeshProUGUI>();
+        text.font = TMP_Settings.defaultFontAsset;
         text.text = value;
         text.fontSize = fontSize;
-        text.fontStyle = FontStyle.Bold;
+        text.fontStyle = FontStyles.Bold;
         text.color = color;
         text.alignment = alignment;
-        text.horizontalOverflow = HorizontalWrapMode.Wrap;
-        text.verticalOverflow = VerticalWrapMode.Truncate;
-        text.resizeTextForBestFit = true;
-        text.resizeTextMinSize = Mathf.Max(12, fontSize / 2);
-        text.resizeTextMaxSize = fontSize;
+        text.enableWordWrapping = true;
+        text.overflowMode = TextOverflowModes.Truncate;
+        text.enableAutoSizing = true;
+        text.fontSizeMin = Mathf.Max(12, fontSize / 2);
+        text.fontSizeMax = fontSize;
         text.raycastTarget = false;
         return text;
     }

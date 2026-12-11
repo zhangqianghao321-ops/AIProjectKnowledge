@@ -1,5 +1,9 @@
 # AIProjectKnowledge
 
+[打开中文首页](中文首页.md)
+
+[我要开发一个功能 · Unity 开发交付泳道图](outputs/shared-workflow.html)　｜　[我要还原一款竞品 · 玩法还原泳道图](outputs/competitor-workflow.html)
+
 这是一个面向 Cocos Creator 和 Unity 项目的 AI 可执行知识库。
 
 目标不是保存普通笔记,而是让 AI 在后续开发中能够:
@@ -18,7 +22,7 @@
 5. 通用执行规则统一在 [shared/workflow.md](shared/workflow.md)；模块合同在 `modules/`，引擎约束在 `engines/`，操作步骤在 `recipes/`，诊断证据在 `issues/`。
 6. 具体项目差异写在 `project-profiles/`。
 7. 不确定、存在冲突风险、证据不足的内容先写入 `inbox/proposals/`,不要直接污染稳定文档。
-8. 可复用 Skill 放在 `skills/`；它只负责路由和执行约束，业务真相仍在 `modules/`，操作步骤仍在 `recipes/`。未全局安装的 Skill 由用户显式提供 `SKILL.md` 路径后使用。
+8. 本知识库内维护的 Skill 放在 `skills/`；独立仓库维护的能力只在 [外部技能入口](shared/external-skills.md) 登记，不复制正文和脚本。Skill 负责路由和执行约束，业务真相仍在 `modules/`，操作步骤仍在 `recipes/`。未全局安装的 Skill 可通过明确的 `SKILL.md` 路径使用。
 
 ## 第一版模板项目
 

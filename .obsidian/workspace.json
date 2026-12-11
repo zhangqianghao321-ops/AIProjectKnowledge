@@ -1,0 +1,209 @@
+{
+  "main": {
+    "id": "5c7cd5b72a9e9dbb",
+    "type": "split",
+    "children": [
+      {
+        "id": "676aeb0aecf04a3c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "6b6a76a03200eb6d",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "中文首页.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "中文首页"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "fd3e75e8de0bae63",
+    "type": "split",
+    "children": [
+      {
+        "id": "4332524aed3c6662",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "a5c948ae41da03ce",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "855365ed4d2aabde",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "bfb5178569158ed5",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "10c0f9eede88fcfa",
+    "type": "split",
+    "children": [
+      {
+        "id": "813682f8ebafb1b5",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d4dc9224a8e59e27",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "README.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "反向链接"
+            }
+          },
+          {
+            "id": "c58d9a9385c02a62",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "README.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "出链"
+            }
+          },
+          {
+            "id": "cdee6d5c65cc65ea",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "336438f90134b28c",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "f7af875ddb7909df",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "README.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "大纲"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false
+    }
+  },
+  "active": "6b6a76a03200eb6d",
+  "lastOpenFiles": [
+    "inbox/observations/evidence/blockpuzzle/project-retrospective-2026-12-03.md.txt",
+    "inbox/observations/evidence/blockpuzzle/pixel-bounds.csv",
+    "inbox/observations/evidence/blockpuzzle/failure-coin-alignment.png",
+    "inbox/observations/evidence/blockpuzzle/failure-fixed-comparison.png",
+    "inbox/observations/evidence/blockpuzzle/combo-number-lowered.png",
+    "inbox/observations/evidence/blockpuzzle/combo-number-alignment.png",
+    "inbox/observations/evidence/blockpuzzle/combo-three-review.jpg",
+    "inbox/observations/evidence/blockpuzzle",
+    "inbox/observations/evidence",
+    "shared/workflow.md",
+    "shared/workflow-details.md",
+    "README.md",
+    "中文首页.md",
+    "index.md",
+    "AGENTS.md"
+  ]
+}

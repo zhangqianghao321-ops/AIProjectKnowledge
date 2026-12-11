@@ -29,7 +29,7 @@
 
 稳定规则只能放在一个主文档中。Skill 和模板负责路由与编排,需要摘要时标明以真相源为准,不另维护业务合同或验收清单。
 
-- 授权、阻塞、验证范围和结束条件: `shared/workflow.md`
+- 需求边界、开工条件、授权、阻塞、验证范围和结束条件: `shared/workflow.md`
 - 知识演进与提案准入: `_system/evolution-rules.md`
 - UI 规则: `modules/ui-system.md`
 - 资源规则: `modules/resource-system.md`

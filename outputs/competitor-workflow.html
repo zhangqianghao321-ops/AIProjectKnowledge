@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>竞品玩法还原工作流</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#152d29;font:16px/1.65 "PingFang SC",system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:36px 5vw}h1{line-height:1.2;font-size:clamp(30px,5vw,48px)}a{color:#176457}.schedule{overflow:auto}table{width:100%;min-width:790px;border-collapse:collapse;background:white}th,td{text-align:left;vertical-align:top;padding:14px;border:1px solid #c4cfc6}thead{background:#234c42;color:white}tbody th{background:#e4eee5;min-width:125px}td:empty{background:#f8f9f6}footer{border-top:1px solid #bccbc0;padding-top:1em}
+</style><main><section id="competitor"><h1>竞品玩法还原工作流</h1><p>竞品链接 → A 确定还原范围 → B 拆解可验收场景 → C 制作原型并对照验收 → 交付复盘</p><p>从上往下读。已委托还原时，主 Agent 按场景自动推进；只委托分析时，在授权范围内交付。</p><div class="schedule" role="region" tabindex="0" aria-label="竞品玩法还原泳道"><table><thead><tr><th>阶段</th><th>你</th><th>主 Agent</th><th>开发员工</th><th>独立 QA</th></tr></thead><tbody>
+<tr><th>A · 确定范围</th><td>给链接和目标 →</td><td>Android 游戏解析先按包名取得原包，调用 APK 分析技能识别引擎；按需补采实机、原声和操作证据。已指定机制就沿用；有多个候选方向时请你选择。</td><td></td><td></td></tr>
+<tr><th>B · 拆解场景</th><td></td><td>把输入、规则、状态和声画反馈对应到原包资源、配置及参考片段。目标场景取证与需求分析完成 → 进入 C</td><td></td><td></td></tr>
+<tr><th>C · 制作原型</th><td></td><td>从 unity_framework 复制工程，按场景派工</td><td>unity_gameplay 接玩法与状态，unity_ui 接界面与交互。动态资源默认走 Addressables → 提测</td><td></td></tr>
+<tr><th>C · 对照验收</th><td></td><td>协调返修</td><td>有偏差 → 修复后再次提测</td><td>从 Main 进入，重跑竞品场景，按<a href="../shared/competitor-analysis.md#竞品视觉验证规则">竞品视觉验证规则</a>核对关键操作 → 报告结果</td></tr>
+<tr><th>交付</th><td>收到可玩原型和对照结果</td><td>汇总 QA 证据、剩余差异并交付</td><td></td><td></td></tr><tr><th>交付复盘</th><td>收到复盘结论</td><td>派复盘员工对照原需求与最终验收，跟踪下一单的改进效果。<a href="../shared/workflow.md#自动复盘与效果验证">复盘流程</a></td><td></td><td>提供复验记录与未覆盖项</td></tr></tbody></table></div><p>缺证据时主 Agent 先补采；关键场景仍受阻才向你索取具体片段。需要产品取舍或超出授权时再请你决定。</p></section><footer>阶段依据见 <a href="../shared/competitor-analysis.md">竞品解析的阶段与交付</a>。C 阶段的角色分工见 <a href="shared-workflow.html#lanes">Unity 开发交付泳道图</a>。</footer></main></html>

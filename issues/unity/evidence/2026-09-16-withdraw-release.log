@@ -1,0 +1,14 @@
+# Device log excerpt; date 2026-09-16; timezone Asia/Shanghai.
+# Transaction IDs replaced consistently; timestamps, PID, amounts and error text preserved.
+# Control success precedes fix. Final recovery was confirmed by user, not captured here.
+09-16 19:12:54.648 25207 25207 E FlipPeach: game_  {"transactionId":"withdraw-control","amount":475.29}
+09-16 19:12:54.757 25207  1108 E GameBean: game_ GameBean(m=buryPoint, p1=debug_cash_prograss, p2=0.0000, p3=, p4=7, p5=null) ->
+09-16 19:12:54.762 25207  1108 E GameBean: game_ GameBean(m=ackWithdrawCallBack, p1=withdraw-control, p2=null, p3=null, p4=null, p5=null) ->
+09-16 19:13:07.457 25207  1108 E GameBean: game_ GameBean(m=buryPoint, p1=debug_cash_prograss, p2=7.6500, p3=, p4=7, p5=null) ->
+09-16 19:20:04.225 28353  5828 E GameBean: game_ GameBean(m=showWithdraw, p1=259.35, p2=3, p3=12, p4=22, p5=null) ->
+09-16 19:20:22.149 28353 28353 E FlipPeach: game_  {"transactionId":"withdraw-failed-silent","amount":259.35}
+09-16 19:25:55.281 28353  5828 E GameBean: game_ GameBean(m=showWithdraw, p1=259.35, p2=3, p3=12, p4=22, p5=null) ->
+09-16 19:37:42.858  5753 10627 I Unity   : Built from '2022.3/respin/2022.3.62f2-4af31df585-v2' branch, Version '2022.3.62f3 (96770f904ca7)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+09-16 19:37:58.576  5753 10627 I Unity   : [NativeApi] showWithdraw args={"m":"showWithdraw","p1":241.85,"p2":3,"p3":12,"p4":22}
+09-16 19:38:11.733  5753  5753 E FlipPeach: game_  {"transactionId":"withdraw-failed-release","amount":241.85}
+09-16 19:38:11.815  5753 10627 E Unity   : [NativeEventReceiver] showWithdrawCallBack parse failed: Unable to find a constructor to use for type Watermelon.NativeBridge.NativeEventReceiver+ShowWithdrawCallBackResult. A class should either have a default constructor, one constructor with arguments or a constructor marked with the JsonConstructor attribute. Path 'transactionId', line 1, position 17.

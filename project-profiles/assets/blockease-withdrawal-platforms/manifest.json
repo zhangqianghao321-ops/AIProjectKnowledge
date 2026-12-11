@@ -1,0 +1,330 @@
+{
+  "source": {
+    "project": "BlockEase",
+    "branch": "BloclEase",
+    "revision": "d41155d",
+    "configuration": "Assets/Config/withdrawal-formats.json",
+    "spriteDirectory": "Assets/Atlas/SimulatedWithdrawal/Platforms",
+    "registrationPrefab": "Assets/Prefabs/PopUp/PopWithdrawalRegistration.prefab"
+  },
+  "assets": [
+    {
+      "platform": "Kakao Pay",
+      "countries": [
+        "KR"
+      ],
+      "targetOrgValues": [
+        "KAKAOPAY",
+        "KAKAO_PAY"
+      ],
+      "file": "kakaopay.png",
+      "width": 291,
+      "height": 102,
+      "sha256": "4436f8a79af98de3166a4936c936e4c27b63187d829402920d2ca359965f871e"
+    },
+    {
+      "platform": "Toss",
+      "countries": [
+        "KR"
+      ],
+      "targetOrgValues": [
+        "TOSS"
+      ],
+      "file": "toss.png",
+      "width": 291,
+      "height": 100,
+      "sha256": "078f17e192759552afb13e26859767de7c359e1b04d1b1439fe0522d45e5ca5c"
+    },
+    {
+      "platform": "Bizum",
+      "countries": [
+        "ES"
+      ],
+      "targetOrgValues": [
+        "BIZUM"
+      ],
+      "file": "bizum.png",
+      "width": 176,
+      "height": 57,
+      "sha256": "4e62e29d637875f89fe5ef655567b488b603773350520e3a815487af03f9323d"
+    },
+    {
+      "platform": "PayPal",
+      "countries": [
+        "ES",
+        "MX",
+        "US"
+      ],
+      "targetOrgValues": [
+        "PAYPAL"
+      ],
+      "file": "paypal.png",
+      "width": 291,
+      "height": 100,
+      "sha256": "7c5ac2c3802efb396837baa1c0f599ddc3117bb95983af5ca76f918992421abb"
+    },
+    {
+      "platform": "PayPay",
+      "countries": [
+        "JP"
+      ],
+      "targetOrgValues": [
+        "PAYPAY"
+      ],
+      "file": "paypay.png",
+      "width": 291,
+      "height": 100,
+      "sha256": "81da38edd2c5510652ba01bbc360b0b9de610821c52875c45995c9ce53d0e7ef"
+    },
+    {
+      "platform": "SBP",
+      "countries": [
+        "RU"
+      ],
+      "targetOrgValues": [
+        "SBP"
+      ],
+      "file": "sbp.png",
+      "width": 291,
+      "height": 100,
+      "sha256": "3a19f6f7f530adc65b1bc5cb6a295b39b562de9c65d894575c784492894bdda4"
+    },
+    {
+      "platform": "QIWI",
+      "countries": [
+        "RU"
+      ],
+      "targetOrgValues": [
+        "QIWI"
+      ],
+      "file": "qiwi.png",
+      "width": 291,
+      "height": 100,
+      "sha256": "498c5ac70b9ea2aef11f3c8f6ebdc03bc421b0218d461e60cbf8344452b8e9fb"
+    },
+    {
+      "platform": "YooMoney",
+      "countries": [
+        "RU"
+      ],
+      "targetOrgValues": [
+        "YOOMONEY"
+      ],
+      "file": "yoomoney.png",
+      "width": 291,
+      "height": 100,
+      "sha256": "f670ca92fb0e7ee64c3531522952b68674002ed26fb612dd3ad2a2d319314a20"
+    },
+    {
+      "platform": "Mercado Pago",
+      "countries": [
+        "MX"
+      ],
+      "targetOrgValues": [
+        "MERCADOPAGO",
+        "MERCADO_PAGO"
+      ],
+      "file": "mercadopago.png",
+      "width": 291,
+      "height": 100,
+      "sha256": "e642dba67c6dbf232484ab9c474c4f0fa87a9456b2c44e2b740e468c4a13879a"
+    },
+    {
+      "platform": "DANA",
+      "countries": [
+        "ID"
+      ],
+      "targetOrgValues": [
+        "DANA"
+      ],
+      "file": "dana.png",
+      "width": 291,
+      "height": 100,
+      "sha256": "625eff4331298cc6ea49c21c78967862e7e630addd89c2dd01140f2a7f9f0444"
+    },
+    {
+      "platform": "OVO",
+      "countries": [
+        "ID"
+      ],
+      "targetOrgValues": [
+        "OVO"
+      ],
+      "file": "ovo.png",
+      "width": 291,
+      "height": 100,
+      "sha256": "1021a090c8802bcfa13cf4ffb87c67a435e25ce3294ed3adf4e54adb8337a3f3"
+    },
+    {
+      "platform": "ShopeePay",
+      "countries": [
+        "ID"
+      ],
+      "targetOrgValues": [
+        "SHOPEEPAY"
+      ],
+      "file": "shopeepay.png",
+      "width": 291,
+      "height": 100,
+      "sha256": "efcff11e13ed3d53f0c9e279082051b06105a21e92a85dea65645eda05d3596c"
+    },
+    {
+      "platform": "GoPay",
+      "countries": [
+        "ID"
+      ],
+      "targetOrgValues": [
+        "GOPAY"
+      ],
+      "file": "gopay.png",
+      "width": 291,
+      "height": 100,
+      "sha256": "58eb5eb3d45313990c7ffebb5849e9b0901cdc11cd72aab69aa2ec7e5a851c9b"
+    },
+    {
+      "platform": "PagBank",
+      "countries": [
+        "BR"
+      ],
+      "targetOrgValues": [
+        "PAGBANK"
+      ],
+      "file": "pagbank.png",
+      "width": 291,
+      "height": 100,
+      "sha256": "d6e718d63ab313acf270d46624bce76e0f976894240958bcc6b227ecfe4a9af8"
+    },
+    {
+      "platform": "PIX",
+      "countries": [
+        "BR"
+      ],
+      "targetOrgValues": [
+        "PIX"
+      ],
+      "file": "pix.png",
+      "width": 291,
+      "height": 100,
+      "sha256": "00508ce2fe91bc5cff4b3d8109402d462707662618c7f4ddbac8568248bcf1b3"
+    },
+    {
+      "platform": "ZaloPay",
+      "countries": [
+        "VN"
+      ],
+      "targetOrgValues": [
+        "ZALOPAY"
+      ],
+      "file": "zalopay.png",
+      "width": 291,
+      "height": 100,
+      "sha256": "e974f0b77573a0880bdb5ef2800f2e04646a26445a14df01122bddb3d977a574"
+    },
+    {
+      "platform": "TrueMoney",
+      "countries": [
+        "TH"
+      ],
+      "targetOrgValues": [
+        "TRUEMONEY"
+      ],
+      "file": "truemoney.png",
+      "width": 291,
+      "height": 100,
+      "sha256": "07395f054493c8dc0de8a5c2931184a8f7baf6f9e7c2fec74bada13c6f8cbbdf"
+    }
+  ],
+  "textFallback": [
+    {
+      "country": "MX",
+      "platform": "SPEI",
+      "targetOrgValues": [
+        "SPEI"
+      ]
+    },
+    {
+      "country": "PK",
+      "platform": "Easypaisa",
+      "targetOrgValues": [
+        "EASYPAISA"
+      ]
+    },
+    {
+      "country": "PK",
+      "platform": "JazzCash",
+      "targetOrgValues": [
+        "JAZZCASH"
+      ]
+    },
+    {
+      "country": "PH",
+      "platform": "GCash",
+      "targetOrgValues": [
+        "GCASH"
+      ]
+    },
+    {
+      "country": "PH",
+      "platform": "GrabPay",
+      "targetOrgValues": [
+        "GRABPAY"
+      ]
+    },
+    {
+      "country": "PH",
+      "platform": "Lazada",
+      "targetOrgValues": [
+        "LAZADAPH"
+      ]
+    },
+    {
+      "country": "PH",
+      "platform": "Maya",
+      "targetOrgValues": [
+        "PAYMAYA"
+      ]
+    },
+    {
+      "country": "TR",
+      "platform": "Papara",
+      "targetOrgValues": [
+        "PAPARA"
+      ]
+    },
+    {
+      "country": "MY",
+      "platform": "Touch 'n Go",
+      "targetOrgValues": [
+        "TNG"
+      ]
+    },
+    {
+      "country": "EG",
+      "platform": "Meeza",
+      "targetOrgValues": [
+        "MEEZA_NETWORK"
+      ]
+    },
+    {
+      "country": "BD",
+      "platform": "bKash",
+      "targetOrgValues": [
+        "BKASH"
+      ]
+    },
+    {
+      "country": "AE",
+      "platform": "PayBy",
+      "targetOrgValues": [
+        "PAYBY"
+      ]
+    },
+    {
+      "country": "SA",
+      "platform": "stc pay",
+      "targetOrgValues": [
+        "STCPAY"
+      ]
+    }
+  ]
+}

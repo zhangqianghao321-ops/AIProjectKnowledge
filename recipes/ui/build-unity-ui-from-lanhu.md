@@ -107,7 +107,7 @@ templates/unity-ui/AdDebugPopupTemplate.cs
 3. 创建最终层级和精确 RectTransform。全屏遮罩使用 stretch；顶部、底部、居中元素使用语义正确的 anchor。
 4. 按 `modules/ui-system.md` 的默认根组件规范及目标项目已记录例外设置组件。
 5. 设置设计切图、字体、颜色、描边、按钮、默认显隐和序列化引用。装饰 Image 关闭 `Raycast Target`。
-6. Prefab 内写入可读英文默认文案；运行时本地化覆盖。保留完整翻译,通过文本框、换行、padding、对齐和 Best Fit 适配。
+6. Prefab 内写入可读英文默认文案；运行时本地化覆盖。保留完整翻译,通过文本框、换行、padding、对齐和 TMP 自动字号 适配。
 7. UI 控制器只负责数据刷新、按钮/关闭事件和 adapter/facade 调用；不内嵌奖励算法、广告 SDK 或 Native 解析。
 8. 接通真实按钮动作。互斥按钮首次点击后统一禁用,避免重复发奖或重复跳转。
 9. 按 handoff 中确认的动画类型、方向和 pivot 实现。遮罩透明度放在 `Image.color.a`,淡入 `CanvasGroup.alpha` 终态为 `1`。

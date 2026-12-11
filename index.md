@@ -1,4 +1,8 @@
-# Knowledge Index
+# 项目知识索引
+
+[打开中文首页](中文首页.md)
+
+[我要开发一个功能 · Unity 开发交付泳道图](outputs/shared-workflow.html)　｜　[我要还原一款竞品 · 玩法还原泳道图](outputs/competitor-workflow.html)
 
 本文件只做导航,不保存模块规则。稳定规则以 `shared/`、`modules/`、`engines/`、`project-profiles/` 中的真相源为准。
 
@@ -10,6 +14,11 @@
 
 | 任务 | 必读真相源 | 操作流程 | 相关问题 |
 | --- | --- | --- | --- |
+| 整理文档、AGENTS 和知识入口 | [shared/workflow.md](shared/workflow.md), [_system/consistency-check.md](_system/consistency-check.md) | [外部文档治理技能](shared/external-skills.md) | - |
+| 主动试用和引入新技能、验证技能改版效果 | [主动引入新技能](shared/workflow.md#主动引入新技能) · [技能效果验证](shared/workflow.md#用-darwin-验证技能效果) | [Darwin 技能入口](shared/external-skills.md#darwin-技能入口) | - |
+| 竞品解析：价值判断、开发需求与可玩原型 | [阶段与交付](shared/competitor-analysis.md)、[竞品视觉验证规则](shared/competitor-analysis.md#竞品视觉验证规则) | [专项取证工具](shared/external-skills.md) | - |
+| APK 启动、功能、缓存与首帧分析 | 目标项目规则与现有证据, [shared/workflow.md](shared/workflow.md) | [外部 APK 分析技能](shared/external-skills.md) | - |
+| Unity APK 核心玩法复建 | 目标项目 AGENTS / 当前状态文档, [shared/workflow.md](shared/workflow.md) | [外部 APK 复建技能](shared/external-skills.md) | - |
 | 判断项目类型和路径 | `project-profiles/*.md`, [shared/workflow.md](shared/workflow.md) | [recipes/project-onboarding/onboard-unity-project.md](recipes/project-onboarding/onboard-unity-project.md) | - |
 | 新建或整理 Unity 项目 | [engines/unity/overview.md](engines/unity/overview.md), [engines/unity/project-structure.md](engines/unity/project-structure.md), [engines/unity/new-project-loop.md](engines/unity/new-project-loop.md) | [recipes/project-onboarding/onboard-unity-project.md](recipes/project-onboarding/onboard-unity-project.md) | [issues/unity/unity-mcp-usage.md](issues/unity/unity-mcp-usage.md) |
 | Unity 项目瘦身 | [engines/unity/overview.md](engines/unity/overview.md), [engines/unity/project-structure.md](engines/unity/project-structure.md), [engines/unity/new-project-loop.md](engines/unity/new-project-loop.md), [modules/resource-system.md](modules/resource-system.md) | [recipes/project-onboarding/slim-unity-project.md](recipes/project-onboarding/slim-unity-project.md) | [issues/unity/unity-mcp-usage.md](issues/unity/unity-mcp-usage.md) |
@@ -23,14 +32,14 @@
 | 本地存档和清进度 | [modules/save-system.md](modules/save-system.md) | - | [issues/unity/progress-reset-and-es3.md](issues/unity/progress-reset-and-es3.md) |
 | 奖励计算和发放 | [modules/reward-flow.md](modules/reward-flow.md) | [recipes/monetization/add-rewarded-ad.md](recipes/monetization/add-rewarded-ad.md) | [issues/ads/ads-callback-and-reward.md](issues/ads/ads-callback-and-reward.md) |
 | 配置大关与关内关进度 | [modules/level-progression.md](modules/level-progression.md), [modules/config-system.md](modules/config-system.md), [modules/save-system.md](modules/save-system.md) | - | - |
-| 接入关卡资格型提现 | [modules/level-gated-cashout.md](modules/level-gated-cashout.md), [modules/native-bridge.md](modules/native-bridge.md), [modules/save-system.md](modules/save-system.md) | [recipes/monetization/integrate-level-gated-cashout.md](recipes/monetization/integrate-level-gated-cashout.md) | - |
+| 接入关卡资格型提现 | [modules/level-gated-cashout.md](modules/level-gated-cashout.md), [modules/native-bridge.md](modules/native-bridge.md), [modules/save-system.md](modules/save-system.md) | [recipes/monetization/integrate-level-gated-cashout.md](recipes/monetization/integrate-level-gated-cashout.md) | [Release 回调解析失败](issues/unity/il2cpp-release-withdraw-callback-deserialization.md) |
 | 激励视频和插屏 | [modules/ads-system.md](modules/ads-system.md) | [recipes/monetization/add-rewarded-ad.md](recipes/monetization/add-rewarded-ad.md) | [issues/ads/ads-callback-and-reward.md](issues/ads/ads-callback-and-reward.md) |
-| Native 调用和回调 | [modules/native-bridge.md](modules/native-bridge.md) | - | - |
+| Native 调用和回调 | [modules/native-bridge.md](modules/native-bridge.md) | - | [Release 回调解析失败](issues/unity/il2cpp-release-withdraw-callback-deserialization.md) |
 | 资源加载和注册 | [modules/resource-system.md](modules/resource-system.md) | - | - |
 | 事件通信 | [modules/event-system.md](modules/event-system.md) | - | - |
 | Android 构建问题 | [engines/cocos/overview.md](engines/cocos/overview.md), [engines/unity/overview.md](engines/unity/overview.md) | - | [issues/build/android-build.md](issues/build/android-build.md) |
 
-## 项目 Profiles
+## 项目资料
 
 | Project | Path | Profile |
 | --- | --- | --- |
@@ -40,6 +49,7 @@
 | Funny-Jam-master | `/Users/zhangqiang/Desktop/work/Funny-Jam-master` | [project-profiles/Funny-Jam-master.md](project-profiles/Funny-Jam-master.md) |
 | AntsRebuild | `/Users/zhangqiang/Documents/Codex/2026-08-12/https-h5-cjs001-com-game-ants/work/AntsRebuild` | [project-profiles/AntsRebuild.md](project-profiles/AntsRebuild.md) |
 | cocos_game_framework_3.8 | `/Users/zhangqiang/Desktop/work/cocos_game_framework_3.8` | [project-profiles/cocos_game_framework_3.8.md](project-profiles/cocos_game_framework_3.8.md) |
+| BlockEase | `/Users/zhangqiang/Desktop/work/BlockEase` | [各国提现平台（配置快照）](project-profiles/BlockEase-withdrawal-platforms.md) |
 | Project profile template | - | [project-profiles/_template.md](project-profiles/_template.md) |
 
 ## 共享规则
@@ -75,7 +85,7 @@
 | Unity | [engines/unity/overview.md](engines/unity/overview.md), [engines/unity/project-structure.md](engines/unity/project-structure.md), [engines/unity/new-project-loop.md](engines/unity/new-project-loop.md) |
 | Cocos | [engines/cocos/overview.md](engines/cocos/overview.md), [engines/cocos/project-structure.md](engines/cocos/project-structure.md) |
 
-## Recipes
+## 操作指南
 
 | Recipe | Path |
 | --- | --- |
@@ -90,14 +100,16 @@
 | Onboard Unity Project | [recipes/project-onboarding/onboard-unity-project.md](recipes/project-onboarding/onboard-unity-project.md) |
 | Slim Unity Project | [recipes/project-onboarding/slim-unity-project.md](recipes/project-onboarding/slim-unity-project.md) |
 
-## Issues
+## 问题案例
 
 | Issue | Path |
 | --- | --- |
 | Ads callback and reward | [issues/ads/ads-callback-and-reward.md](issues/ads/ads-callback-and-reward.md) |
+| Unity 弹窗描边文字淡出滞留 | [案例与验证](issues/unity/ugui-outline-fade.md) |
 | Unity unscaled Tween resume runaway | [issues/unity/unscaled-tween-resume-runaway.md](issues/unity/unscaled-tween-resume-runaway.md) |
 | Unity progress reset and ES3 | [issues/unity/progress-reset-and-es3.md](issues/unity/progress-reset-and-es3.md) |
 | Unity MCP usage | [issues/unity/unity-mcp-usage.md](issues/unity/unity-mcp-usage.md) |
+| Unity IL2CPP Release 提现回调解析失败 | [事故复盘与诊断](issues/unity/il2cpp-release-withdraw-callback-deserialization.md) |
 | Cocos popup conflict | [issues/cocos/popup-conflict.md](issues/cocos/popup-conflict.md) |
 | Cocos MRAID physics black screen | [issues/cocos/mraid-physics-black-screen.md](issues/cocos/mraid-physics-black-screen.md) |
 | Android build | [issues/build/android-build.md](issues/build/android-build.md) |
@@ -117,6 +129,11 @@
 | Workspace AGENTS 模板 | [templates/workspace-agents-entry.md](templates/workspace-agents-entry.md) |
 | Workspace CLAUDE 模板 | [templates/workspace-claude-entry.md](templates/workspace-claude-entry.md) |
 | 单项目 AGENTS 模板 | [templates/project-agents-template.md](templates/project-agents-template.md) |
+| Unity Android 联调员工 | [岗位说明](templates/unity-android-agent-template.md) · [Agent 配置](templates/unity_android.toml) |
+| 跨项目复盘员工 | [岗位说明](templates/retrospective-agent-template.md) · [Agent 配置](templates/retrospective.toml) · [效果跟踪](inbox/observations/retrospective-followups.md) |
+| Unity 玩法与业务员工 | [岗位说明](templates/unity-gameplay-agent-template.md) · [Agent 配置](templates/unity_gameplay.toml) |
+| Unity QA 员工 | [岗位说明](templates/unity-qa-agent-template.md) · [Agent 配置](templates/unity_qa.toml) |
+| 独立代码审查员 | [派工与职责](shared/workflow.md#code-review) · [Agent 配置](templates/code_reviewer.toml) |
 | Unity UI Agent 模板 | [templates/unity-ui-agent-template.md](templates/unity-ui-agent-template.md) |
 | UGUI 模板生成器 | [templates/unity-ui/UGUITemplateGenerator.cs](templates/unity-ui/UGUITemplateGenerator.cs) |
 | 广告调试弹窗模板 | [templates/unity-ui/AdDebugPopupTemplate.cs](templates/unity-ui/AdDebugPopupTemplate.cs) |

@@ -22,6 +22,34 @@
 
   两题均为源码设定查询。直办沿用已有上下文，旧流程各自新开主、子会话，两组的启动与缓存条件不同。这次结果支持对同类单一事实查询默认直办的建议，无法单独估算派工开销或一般节省比例。本次复测仅记录判断，入口仍按已授权的试行范围执行。
 
+- 优化[局部改动的派工与验证](../shared/workflow.md#默认执行流程)。由对应实施者从玩家入口验到约定终点，交接集中传递差异和已有证据；共用动效与跨环境验收按各入口和环境的实际差异补测。依据为当日 Toast、开场横幅及提现流程的执行记录，耗时和用量改善待同类工单实测。
+
+- 在[任务接续与分支边界](../shared/workflow.md#任务接续与分支边界)明确同一项目、同一需求跨聊天时先核对原工单，沿用原负责人或接手剩余工作。
+
+- 在[验证范围](../shared/workflow.md#验证范围)明确局部改动的首轮操作与观察终点，在[验证结束条件](../shared/workflow.md#验证结束条件)明确何时交付、何时按关联证据补验其他流程。
+
+- 把同工单的员工接续、派工超时后的实例核对和局部动效首轮实拍写入[共享工作流](../shared/workflow.md#减少重复工作)，并在[效果跟踪](../inbox/observations/retrospective-followups.md)登记提现气泡基线。
+
+## 2026-12-09
+
+- 根据 HappyBlock 用量复盘，把[减少重复工作](../shared/workflow.md#减少重复工作)接入同类项目的首次派工，保留独立 QA 和必要真机验证。[效果跟踪](../inbox/observations/retrospective-followups.md)已登记基线，下单收尾比较响应次数、未缓存输入与首轮漏验。
+
+- 将 HappyBlock 首版画板漏对与两页 Skip 的返修证据补入[原 UI 观察](../inbox/observations/2026-11-27-blockease-ui-alignment.md#happyblock-同项目后续样本2026-12-08-至-12-09)，并在[原效果跟踪](../inbox/observations/retrospective-followups.md)区分原单返修、同项目后续工单与待验的跨项目效果。
+
+- 新增[中文首页](../中文首页.md)，提供 Obsidian 查阅入口，并在知识索引中使用中文分类标题。
+
+## 2026-12-08
+
+- 在[复盘效果跟踪](../inbox/observations/retrospective-followups.md)登记 HappyBlock 隔离 Play 启动干扰、回执与旧存档跨模块恢复的原单证据和下一单复验条件。
+
+## 2026-12-07
+
+- 在共享工作流中加入 [Code Review](../shared/workflow.md#code-review)，明确局部自查与独立审查的触发条件，以及缺陷返修和复验方式。按用户后续确认，独立审查统一派给专职只读 [code_reviewer](../templates/code_reviewer.toml)。
+
+- 记录用户对[主动引入新技能](../shared/workflow.md#主动引入新技能)的长期授权，涵盖隔离试用、以现有流程为基线的真实工单对照，以及验证后的安装和定向启用。
+
+- 在[共享工作流](../shared/workflow.md#用-darwin-验证技能效果)接入 Darwin。QA 或复盘发现可复现的技能缺口时，主 Agent 主动准备候选版并用真实工单对照。[复盘岗位](../templates/retrospective-agent-template.md)交接证据，[跟踪表](../inbox/observations/retrospective-followups.md)保留下次验证入口。
+
 ## 2026-12-04
 
 - [复盘岗位](../templates/retrospective-agent-template.md)补充返工归因依据，[共享工作流](../shared/workflow.md)明确由主 Agent 同步被替代的业务口径。[BlockPuzzle 案例](../inbox/observations/2026-12-03-blockpuzzle-examples.md)补入飞行图标落点、长账号字号，并标明连续升档示例的版本变化。
@@ -30,12 +58,147 @@
 
 - 收录 [BlockPuzzle 两个验收示例与两个故障案例](../inbox/observations/2026-12-03-blockpuzzle-examples.md)，将[改版埋点与旧测试](../inbox/proposals/2026-12-03-gameplay-analytics-regression.md)登记为待评估提案。
 
+- 在[竞品任务入口](../shared/competitor-analysis.md#竞品任务入口)明确“还原这个游戏”的默认交付范围，以及用代表关调校后继续覆盖全部可恢复关卡的要求。
+
+## 2026-12-02
+
+- 在[收尾与提交](../shared/workflow.md#收尾与提交)明确 Agent 验证和用户体验验收的状态、任务中间产物的清理，以及竞品资源和逻辑证据的留存边界。
+
+## 2026-12-01
+
+- 在[需求澄清流程](../shared/workflow.md#需求边界与开工条件)补充体验问题转验证的时机和业务术语记录方式，在[现有设计记录](../shared/workflow.md#变更文档职责)明确哪些架构选择值得保留理由。
+
+- 依据 Cozy Repair 八关实玩耗时与桌面被占用的反馈，在[独立 QA 派工](../shared/workflow.md#unity-独立-qa-派工)明确后台分层验证、前台输入授权与驱动清理。
+
+## 2026-11-30
+
+- 在[收尾复盘](../shared/workflow.md#自动复盘与效果验证)加入开发、验证时间与工单级 token 统计口径，并补录 Cozy Repair 后续关卡扩展的实测值。
+
+- 将项目或阶段验收完成接入[自动收尾复盘](../shared/workflow.md#自动复盘与效果验证)，沿用既有复盘员工与效果跟踪，同步竞品还原入口和两份泳道图。
+
+- [Cozy Repair 首单复盘](../inbox/observations/2026-11-30-cozy-repair.md)补充了晚到的跨版本运行证据如何交回需求，以及母版与首个运行页面的层级核查。[竞品交接入口](../shared/competitor-analysis.md)
+
+- 将已有视听对照验收扩成[竞品视觉验证规则](../shared/competitor-analysis.md#竞品视觉验证规则)，补齐同状态画面、屏幕适配、目标机证据、分项结论和记录格式，更新索引与泳道图入口。
+
+- 明确[竞品动画、动效、音效与操作反馈验收](../shared/competitor-analysis.md#动画动效音效与操作反馈验收)的场景、证据与待验边界。
+
+- 补齐[APK 取证到工程的交付物](../shared/competitor-analysis.md#apk-取证到工程的交付物)，要求分阶段保存资源清单、逆向实现逻辑与开发需求，并从最终交付入口核对三份资料。
+
+- 根据 Cozy Repair 跳过原包取证便创建工程的实例，将[竞品任务入口](../shared/competitor-analysis.md#竞品任务入口)接入默认工作流，明确 Android 解析及后续建工程的触发顺序，同步竞品泳道图。
+
+## 2026-11-27
+
+- 将 Unity 性能判断接入派工与独立 QA 入口，登记高低风险两类后续工单的效果验证。
+
+- 确认 [Unity 性能通过标准](../shared/workflow.md#unity-性能通过标准) 的移动休闲试用线和[问题闭环分工](../shared/workflow.md#unity-性能问题闭环)，同步开发交付泳道图。
+
+- 增加 [Unity 性能测量指标](../shared/workflow.md#unity-性能测量指标)，按四类玩家场景选测。
+
+- 登记 [Unity 性能基线](../shared/workflow.md#unity-性能基线) 的建档、复用及补采规则。
+
+- 确认 [Unity 性能验证的触发时机](../shared/workflow.md#unity-性能验证的触发时机)，同步开发交付泳道图。
+
+- 明确 [Unity 图集规则](../modules/resource-system.md#unity-rules)：大图独立，每页最大 1024×1024，小图可分多页打包。
+
+- 拆分 [Unity 开发交付](../outputs/shared-workflow.html) 与 [竞品玩法还原](../outputs/competitor-workflow.html) 泳道图，首页分别导航。
+
+- 登记[竞品 Unity 原型母版](../shared/competitor-analysis.md#c--unity-原型工程)，关联项目接入说明和 Addressables 默认资源路径。
+
+- 记录[竞品解析的阶段与交付](../shared/competitor-analysis.md)，明确 A → B → C 的顺序，以及用户选定方向后 A 向 B 交接的内容与启动条件。
+
+- 明确[多系统 QA 分工](../shared/workflow.md#unity-独立-qa-派工)：各系统独立验收，共享余额、道具或存档由其中一名 QA 牵头集成验收，主 Agent 最终交付；同步[三系统泳道示例](../outputs/shared-workflow.html#parallel)。
+
+- 明确[多系统并行派工](../shared/workflow.md#unity-多系统并行派工)，增加[每日任务、签到、抽奖的席位接力示例](../outputs/shared-workflow.html#parallel)。
+
+- 接入 [Unity 玩法与业务员工](../templates/unity-gameplay-agent-template.md)及[自动派工](../shared/workflow.md#unity-玩法与业务派工)，同步[七泳道图与每日任务示例](../outputs/shared-workflow.html#daily)。
+
+- 根据 [BlockEase 三次居中返工](../inbox/observations/2026-11-27-blockease-ui-alignment.md)，将间接影响对齐的改动纳入 UI 员工首例检查，并登记下次同类工单的效果验证。
+
+- 接入[跨项目自动复盘](../shared/workflow.md#自动复盘与效果验证)，按返工和漏验信号派工，在后续匹配任务中验证已实施改进。
+
+## 2026-11-26
+
+- 将日常需求的轻量对齐方式写入[共享工作流](../shared/workflow.md#需求边界与开工条件)，明确单次提问范围和深度访谈的启用条件。
+
+- 在[共享工作流](../shared/workflow.md#需求边界与开工条件)明确产品逻辑与流程的场景对齐、实施交接及 QA 对原始产品依据的独立反查。
+
+- 明确 [Unity UI 员工](../templates/unity-ui-agent-template.md)在制作时按玩家操作主动覆盖受影响的状态，交付前检查状态切换后的布局与点击。
+
+- 新增 [Unity Android 联调岗位](../templates/unity-android-agent-template.md)及[自动派工规则](../shared/workflow.md#unity-android-联调派工)，接入界面修复及独立 QA 交接。
+
+- [Unity QA 岗位](../templates/unity-qa-agent-template.md)加入验收前用例设计、按风险留存和逐项核对自测证据的职责。
+
+- 新增 [Unity QA 岗位](../templates/unity-qa-agent-template.md)，接入[按风险独立复验](../shared/workflow.md#unity-独立-qa-派工)，由主 Agent 协调实现、返修与 Editor 交接。
+
+## 2026-11-25
+
+- 更新 [Unity UI 实现岗位](../templates/unity-ui-agent-template.md)，纳入 Draw Call 与 Overdraw 的分项检查、动态状态与适配、交互生命周期及重新生成或刷新后的验证。
+
+- 在[共享工作流](../shared/workflow.md#unity-ui-制作与验收)接入 Unity UI 员工自动派工，明确混合需求的分工、返修接续和员工不可用时的处理。此机 Codex 实测加载个人 Agent 配置时拒绝符号链接，安装使用普通 TOML 文件，岗位正文仍引用知识库。
+
+- 将 [Unity UI 实现岗位](../templates/unity-ui-agent-template.md)接入 [Codex 个人 Agent 配置](../templates/unity_ui.toml)，明确需求、层级、资源、性能及验证的交付责任，制作方法沿用 ui-build。
+
+- 根据 BlockEase 的 Combo 数字、失败奖励金额、最高分进度文字返修（对应提交 `f3fe2b6`、`31bfdc5`、`6694516`），补充[动态内容居中验证](../modules/ui-system.md#design-verification)，并将[同类返工的知识更新判断](evolution-rules.md#用户指出同类问题再次出现时)接入 UI 岗位交付。
+
+## 2026-11-20
+
+- 记录 [Unity UI 制作与验收的默认技能](../shared/workflow.md#unity-ui-制作与验收)及其与设计评审的分界。
+
+- 将 CodeGraph 接入[共享工作流的调用关系检查](../shared/workflow.md#使用-codegraph-核对调用关系)，加入工作树核对、增量同步和源码回查。
+
+- 按用户要求，将 Ponytail 接入[共享工作流的编码和代码审查环节](../shared/workflow.md#默认执行流程)。
+
+## 2026-11-19
+
+- 按用户确认，将跨项目需求理解、分歧确认和决定复用合并到[共享工作流](../shared/workflow.md#需求边界与开工条件)，明确记录位置，清理已由该段覆盖的重复条款。
+
+- 按用户要求将 Unity UGUI 新建和重制文本统一为 TextMeshProUGUI，同步模板生成与校验。组件和字体规则见 [UI 模块](../modules/ui-system.md)。
+
+- 收录 Block Hex 的 [UGUI 描边文字淡出滞留案例](../issues/unity/ugui-outline-fade.md)，记录半透明帧的定位方法、整段文字合成修复及编辑器验证范围。
+
+## 2026-11-18
+
+- 按用户明确授权，将具体需求对齐的开工判断、确认覆盖范围、新分歧处理及同场景验收合并到共享 workflow；外部 requirements-clarification 技能合并为还原要求、查找分歧、对齐结果、固定验收，按分歧选择表达材料。既有授权、局部阻塞与验证规则继续复用，不增加审批、重复清单或新产品全量需求流程。保留原有未提交修改；现有索引入口继续适用。
+
+## 2026-11-13
+
+- 结合大小需求演练和用户对逐步催办的纠正，补充 workflow 的行为覆盖、实际执行证据与授权内持续推进要求；外部 requirements-clarification 技能补充正反向覆盖检查和受影响跨端边界核对。沿用原授权、轻量任务与唯一记录规则，不扩大只读请求的权限；既有未提交内容保留，不写入产品业务规则。
+
+- 按用户补充要求，合并细化 workflow 的验证范围与结束条件：按 UI、数据、配置、流程、接口和代码的实际影响选择最小充分验证，定向验证不默认扩大为完整过关或全业务回归；保留必需静态检查，明确扩大范围的证据与停止条件。
+- 按用户明确授权，将“不得自行增加业务需求、需求不明确先确认再实施”及业务/技术决策边界统一至 `shared/workflow.md`；验证要求并入既有验证章节，保留已有授权与局部阻塞规则。
+- Codex 全局 `/Users/zhangqiang/.codex/AGENTS.md` 改为核心摘要及入口，BlockEase `AGENTS.md` 删除重复正文、保留入口与项目术语边界；知识库 AGENTS 同步职责导航。完整规则仅在 workflow 维护，既有未提交内容保留；其他项目文件未批量改写。
+
+## 2026-11-12
+
+- 按用户要求同步 [BlockEase 各国提现平台](../project-profiles/BlockEase-withdrawal-platforms.md)。此项目参考来自 `BloclEase/4b2463d` 的提现格式配置，覆盖 18 国 32 个国家与渠道组合。已登记知识库索引。
+- 补齐 BlockEase 提现平台配套资源。按 18 国配置同步 17 张实际引用的透明 PNG，在各国提现平台表添加图片链接，并登记文件校验及 13 个文字渠道。
+- 按用户确认补充提现数据来源。线上国家对应的渠道和注册表单内容均以 Android 回包为准，渠道表及图标为 BlockEase 的本地适配快照。记录当前 Unity 表单仍读取本地格式及文案的接入状态。
+
+## 2026-10-16
+
+- 按用户明确授权补强 `shared/workflow.md` 三处责任：追踪需求的关联影响并同步必要改动；收到纠正后在原授权内定位原因、检查同因影响、修复和回归；明确成本或风险变化的升级条件及实施改动的恢复要求。
+- 本次为 Level 3 稳定流程规则补充,沿用现有授权延续、局部阻塞、按风险验证、唯一任务记录和现场保护规则；不新增规则体系或重复验收清单。新增条款纳入既有章节,入口与引用保持不变,不需新增索引或修改项目业务规则。原有未提交修改保留；本次仅更新知识库,未部署到其他项目。
+
+## 2026-10-12
+
+- 按用户确认登记外部 docs-governance 与 unity-apk-core-rebuild 能力：新增 `shared/external-skills.md`，更新 index 任务路由和 README 技能维护范围。技能正文和脚本由独立 codex-skills 仓库维护，项目证据仍留项目。
+- 本次为 Level 2 能力导航扩展；未复制技能、安装工具、改变模块合同或游戏代码。已核对独立源及本机链接；原有未提交修改保留。
+
+## 2026-10-08
+
+- 按用户授权，从 MarbleSortBalls 已发布共享工作流 v2 与 OpenSpec 配置提炼三项通用规则，补入 `shared/workflow.md`：变更文档职责、轻量任务升级时机、逐步更新状态与验证证据。此前已有唯一任务记录与分层验证要求，本次补齐触发条件和执行时机。
+- 范围为已授权的稳定流程规则扩展；知识库继续使用 `inbox/proposals/`，现有接续模板与接入 recipe 引用统一流程，无需新增入口或复制规则。未迁移 Marble 业务、Unity 约束、专用脚本或历史任务，未部署其他项目。
+
 ## 2026-09-22
 
 - 按用户授权补充 MarbleSortBalls 实战工作方案并梳理知识库：统一流程增加同一任务接续、分支边界、测试备份可恢复门禁和提交后收尾；新增跨项目接入 recipe、接续模板与存档备份失败案例。属于已授权的流程规则扩展，不改业务合同。
 - 修正 Unity onboarding/slimming 中主题式重复确认与平行进度记录，限定完整接入适用范围；Save 明确授权清理范围，Marble profile 标注历史快照并移除过时绝对构建禁令。导航改为可点击引用，登记历史提案状态。
 - 来源、审计结论、验证与提交状态见 `inbox/proposals/2026-09-22-workflow-reuse/tasks.md`。仅整理知识库，未部署其他项目；原有 Native 修复资料保留并与本轮提交分离。
 
+## 2026-09-17
+
+- 按用户要求同步 unity_jam 2026-09-16 提现事故：新增 `issues/unity/il2cpp-release-withdraw-callback-deserialization.md` 与脱敏设备日志摘录，记录原始现象、跨安装包时间线、Release 反射 DTO 构造函数裁剪根因、运行时日志被关闭的排查障碍、Unity 局部修复和 `24ebcce` / `6d6f6fb` 提交。明确最终恢复来自用户真机反馈，修复前成功样本不作为修复后回归，独立保存隐患未修复。
+- Level 1/2 事实与模式补充：更新 `unity_jam` profile 的实际 Native 入口、索引和 Native 模块问题导航；在唯一提现验收清单增加目标 Release 裁剪/反射验证与日志可观测性检查。未改变业务合同、Native 接口、存档规则或其他项目实现。
 
 ## 2026-09-15
 
@@ -143,3 +306,9 @@
 - 新增项目事实：第 5 关继续使用浅蓝背景和白兔棋盘框；彩色几何矩形属于像素图案，不是 UI 相框。
 - 更新 `project-profiles/AntsRebuild.md`；未修改通用稳定规则。
 - 第 5 关主题修正后重新构建 Android 验证 APK，SHA-256=`ee6b265a17b218144d0e5009489d769f6ebfb6fd45da1aa685daff85669280a5`。
+
+## 2026-10-28 APK 专项分析技能入口
+
+- 按用户参考 REA 优化拆包技能的要求，登记 codex-skills 的 apk-analysis 入口，并与 Unity 完整复建区分。
+- 技能正文与引用仅维护在独立技能源；知识库只更新 external-skills/index 导航，不改产品模块规则或项目 profile。
+- 已检查 shared/workflow 与技能路由一致性；具体工具与运行可用性仍以任务现场验证为准。

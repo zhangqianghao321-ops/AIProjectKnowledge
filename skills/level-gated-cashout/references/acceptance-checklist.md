@@ -51,6 +51,9 @@
 
 ## Unity Verification
 
+- [ ] 对受 IL2CPP 裁剪/反射影响的回调，在目标 Release 裁剪等级验证实际 JSON 能创建 DTO，所需构造函数/字段被保留；Editor / Debug 不替代此项。失败诊断见 [Release 回调解析事故](../../../issues/unity/il2cpp-release-withdraw-callback-deserialization.md)。
+- [ ] 需要 Release 设备排障时，日志包保留原 Release/裁剪行为，且 Player 输出、详细日志编译定义和运行时 Logger 均有效；同一交易的接收/解析与 ACK 可关联，不能仅用 Native 发送前打印代替消费证据。
+
 - [ ] 纯逻辑验证覆盖配置、降档、资格追赶、积压、事务幂等和迁移。
 - [ ] 重启与用户切换后恢复正确,旧成功次数迁移不重复结算。
 - [ ] 编译完成，Console 无新增 Error/Exception。

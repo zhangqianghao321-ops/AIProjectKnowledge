@@ -41,7 +41,7 @@ Assets/Editor/UIAgent/Templates/
 ## 共享保证
 
 - 模板不包含 `Canvas`、`CanvasScaler` 或 `GraphicRaycaster`。
-- 所有 UGUI `Text` 使用内置 `LegacyRuntime.ttf`。
+- 按 [UI 模块](../../../modules/ui-system.md) 核对模板文本组件与字体引用。生成前应配置 TMP Settings 的默认字体资产。
 - Prefab 中有可读英文默认文案。
 - 装饰 Image 关闭 `Raycast Target`。
 - 模板不包含奖励数值、配置读取、玩法规则、正式广告或本地化 ID。

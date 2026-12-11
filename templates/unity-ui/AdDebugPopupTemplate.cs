@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,8 +12,8 @@ namespace UIAgent.Templates
     /// </summary>
     public sealed class AdDebugPopupTemplate : MonoBehaviour
     {
-        [SerializeField] private Text labelText;
-        [SerializeField] private Text infoText;
+        [SerializeField] private TMP_Text labelText;
+        [SerializeField] private TMP_Text infoText;
         [SerializeField] private Button successButton;
         [SerializeField] private Button failButton;
         [SerializeField] private RectTransform contentPanel;
@@ -22,8 +23,8 @@ namespace UIAgent.Templates
         private Coroutine showRoutine;
 
         public void Configure(
-            Text label,
-            Text info,
+            TMP_Text label,
+            TMP_Text info,
             Button success,
             Button fail,
             RectTransform panel)
